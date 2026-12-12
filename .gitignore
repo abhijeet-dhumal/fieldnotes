@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+
+# Keep private attachments and locally stored booking details out of shared exports.
+private/
+*.private.yaml
+*.private.md
+*.p12
+*.pem
+*.key
+
+# Publish only each reviewed canonical trip file; keep local sidecars and exports private.
+/trips/*/brief.md
+/trips/*/research.md
+/trips/*/change-log.md
+/trips/*/days/
+/trips/*/exports/
+/traveller/
+/site/data/trips.json
