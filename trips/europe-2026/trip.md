@@ -52,10 +52,7 @@ conference:
   city: Amsterdam
   country: NL
   status: researched
-  sources:
-  - url: file:../../2_reference/02_KUBECON_SESSIONS.md
-    checked_at: 2026-12-12
-    note: Preserved local trip notes; archived details were not independently rechecked.
+  sources: []
 transport_legs:
 - id: flixbus-amsterdam-brussels
   mode: Coach
@@ -65,10 +62,6 @@ transport_legs:
   departure: '2026-03-27T17:30:00+01:00'
   arrival: '2026-03-27T20:15:00+01:00'
   status: booked
-  sources:
-  - url: file:../../1_prep/03_BOOKINGS.md
-    checked_at: 2026-12-12
-    note: Confirmed-booking entry; private locator omitted.
 - id: flixbus-brussels-paris
   mode: Coach
   origin: Brussels South (Gare du Midi)
@@ -77,10 +70,6 @@ transport_legs:
   departure: '2026-03-29T11:40:00+02:00'
   arrival: '2026-03-29T16:00:00+02:00'
   status: booked
-  sources:
-  - url: file:../../1_prep/03_BOOKINGS.md
-    checked_at: 2026-12-12
-    note: Confirmed-booking entry; private locator omitted.
 stays:
 - id: stay-amsterdam-hampton
   name: Hampton by Hilton Amsterdam / Arena Boulevard
@@ -89,10 +78,6 @@ stays:
   check_in: 2026-03-21
   check_out: 2026-03-27
   status: booked
-  sources:
-  - url: file:../../1_prep/03_BOOKINGS.md
-    checked_at: 2026-12-12
-    note: Dated confirmed-booking entry; payment and confirmation details omitted.
 - id: stay-brussels-meininger
   name: MEININGER Bruxelles Gare du Midi
   city: Brussels
@@ -100,10 +85,6 @@ stays:
   check_in: 2026-03-27
   check_out: 2026-03-29
   status: booked
-  sources:
-  - url: file:../../1_prep/03_BOOKINGS.md
-    checked_at: 2026-12-12
-    note: Dated confirmed-booking entry; private locator omitted.
 - id: stay-paris-st-christophers
   name: St Christopher's Inn Paris - Gare du Nord
   city: Paris
@@ -111,10 +92,6 @@ stays:
   check_in: 2026-03-29
   check_out: 2026-04-04
   status: booked
-  sources:
-  - url: file:../../1_prep/03_BOOKINGS.md
-    checked_at: 2026-12-12
-    note: Dated confirmed-booking entry; private locator omitted.
 activities:
 - id: keukenhof
   name: Keukenhof + Bus 852 ticket
@@ -126,10 +103,6 @@ activities:
   address: Stationsweg 166A, 2161 AM Lisse, Netherlands
   status: booked
   booking_required: true
-  sources:
-  - url: file:../../1_prep/03_BOOKINGS.md
-    checked_at: 2026-12-12
-    note: Confirmed attraction entry; private order reference omitted.
 - id: montparnasse
   name: Montparnasse Tower sunset ticket
   date: 2026-03-30
@@ -140,10 +113,6 @@ activities:
   address: 33 Avenue du Maine, 75015 Paris, France
   status: booked
   booking_required: true
-  sources:
-  - url: file:../../1_prep/03_BOOKINGS.md
-    checked_at: 2026-12-12
-    note: Confirmed attraction entry; private ticket references omitted.
 tasks: []
 budget:
   base_currency: INR
@@ -153,7 +122,7 @@ open_questions:
 - The source files disagree about the trip duration and contain stale/incomplete checklist
   statuses.
 notes:
-- Original documents remain in the project root folders and exports folder.
+- Original source files are kept separately from this published trip plan.
 - This record summarizes the route and dates; it intentionally omits booking locators
   and personal document details.
 - Stay dates use the specific confirmed-booking entries; the broader accommodation summary contains conflicting older night counts.
@@ -493,7 +462,6 @@ See the structured trip facts in the frontmatter and the daily execution plan be
 - **Booking status:** booked
 - **Booking required:** yes
 - **Cost:** 21 EUR
-- **Source:** file:../../1_prep/03_BOOKINGS.md | checked:2026-12-12 | note: Confirmed attraction entry; private order reference omitted.
 - **Fallback:** TBD
 - **Accessibility:** TBD
 - **Notes:** Booked entry; calendar estimate €21. Suggested route: entry/map → main tulip fields → windmill → pavilions → packed lunch → lakes and sculptures → gift shop and exit by 14:00. The calendar recommends bringing snacks because garden cafés were estimated at €15–20.
@@ -697,7 +665,6 @@ See the structured trip facts in the frontmatter and the daily execution plan be
 - **Booking status:** booked
 - **Booking required:** yes
 - **Cost:** 15.5 EUR
-- **Source:** file:../../1_prep/03_BOOKINGS.md | checked:2026-12-12 | note: Confirmed attraction entry; private ticket references omitted.
 - **Fallback:** TBD
 - **Accessibility:** TBD
 - **Notes:** Booked ticket; calendar fare €15.50. Enter on the Rue de l’Arrivée side and present the mobile ticket at 56th-floor reception. Visit the observatory and rooftop terrace; the calendar suggests staying for sunset and the Eiffel Tower sparkle.
