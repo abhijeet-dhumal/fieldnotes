@@ -334,7 +334,10 @@ def _check_sources(record: dict[str, Any], label: str, errors: list[str], warnin
     sources = record.get("sources", [])
     if state == "verified" and not sources:
         errors.append(f"{label}: verified record has no sources.")
-    today = date.today()
+    # A source checked "today" in the traveler's timezone can be a day ahead of the
+    # machine running the check (for example CI on UTC), so compare against the
+    # latest calendar date anywhere on Earth (UTC+14).
+    today = datetime.now(timezone(timedelta(hours=14))).date()
     for source in sources:
         source_url = source.get("url", "")
         if source_url.startswith("file:"):
