@@ -29,7 +29,7 @@ The frontmatter follows the schema. Its main sections are:
 
 Use the fields in [`../schemas/trip.schema.json`](../schemas/trip.schema.json) for each record. For example, a transport leg records mode, origin, destination, provider, local departure and arrival, booking status, cost, and sources. A stay records the name, city, address, check-in/out, status, cost, and sources. Do not put passwords, payment details, or booking locators in public trip data.
 
-The day-block format is in [`day-plan.md`](day-plan.md). Each day has a date, title, ID, city, timezone, summary, and optional sources. Each step has a time in its heading and labeled fields for place, address, directions, duration, buffer, booking state, booking requirement, cost, sources and check date, fallback, accessibility, and notes. Use `TBD` when a value is unknown; the site displays it as unfinished.
+The day-block format is in [`day-plan.md`](day-plan.md). Each day has a date, title, ID, city, timezone, summary, and optional sources. Each step has a time in its heading and labeled fields for place, address, directions, duration, buffer, booking state, booking requirement, cost, sources and check date, fallback, accessibility, and notes. Use `TBD` when a value is unknown; the site shows `TBD` for text fields and leaves out an unknown cost or source.
 
 ## Dashboard photo keywords
 

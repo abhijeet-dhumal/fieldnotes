@@ -54,4 +54,4 @@ Copy the section below into `trip.md` for each planned day. Keep the labels exac
 - **Source:** `URL | checked: YYYY-MM-DD | recheck: YYYY-MM-DD | note: ...`. `checked` is required for current or time-sensitive facts.
 - **Time:** Include local start and end times in the day heading. Use `Flexible` when the time is intentionally open and `TBD` when it is not known.
 - **Cost:** Use an amount and ISO currency code, such as `18 EUR`; use `TBD` when unknown.
-- **Unknowns:** Keep the label and write `TBD`. The UI should make it visible as unfinished rather than treating it as confirmed.
+- **Unknowns:** Keep the label and write `TBD`. The dashboard shows `TBD` for text fields; an unknown cost or source is left out.

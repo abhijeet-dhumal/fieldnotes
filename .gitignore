@@ -4,6 +4,12 @@ __pycache__/
 *.egg-info/
 .DS_Store
 
+# Recordings are never part of a trip plan.
+*.m4a
+*.mp3
+*.mp4
+*.wav
+
 # Keep private attachments and locally stored booking details out of shared exports.
 private/
 *.private.yaml

@@ -7,7 +7,7 @@ status: completed
 site_visibility: public
 historical_outcome: completed
 created: 2026-02-24
-updated: 2026-12-12
+updated: '2026-12-31'
 travellers:
 - id: primary
   home_city: Pune
@@ -24,6 +24,24 @@ stops:
   arrival_date: 2026-03-21
   departure_date: 2026-03-27
   status: researched
+- id: zaanse-schans
+  name: Zaanse Schans
+  country: NL
+  purpose: Windmill village visit on arrival day
+  arrival_date: 2026-03-21
+  departure_date: 2026-03-21
+  status: completed
+  latitude: 52.4741
+  longitude: 4.8166
+- id: keukenhof-gardens
+  name: Keukenhof
+  country: NL
+  purpose: Tulip gardens day trip from Amsterdam
+  arrival_date: 2026-03-27
+  departure_date: 2026-03-27
+  status: completed
+  latitude: 52.2697
+  longitude: 4.5469
 - id: brussels
   name: Brussels
   country: BE
@@ -54,6 +72,12 @@ conference:
   status: researched
   sources: []
 transport_legs:
+- id: airport-arrival
+  mode: Flight via Zürich
+  origin: Mumbai (BOM)
+  destination: Amsterdam Schiphol (AMS)
+  arrival: '2026-03-21T09:00:00+01:00'
+  status: completed
 - id: flixbus-amsterdam-brussels
   mode: Coach
   origin: Amsterdam Sloterdijk
@@ -62,6 +86,11 @@ transport_legs:
   departure: '2026-03-27T17:30:00+01:00'
   arrival: '2026-03-27T20:15:00+01:00'
   status: booked
+- id: train-to-bruges
+  mode: Return train
+  origin: Brussels Midi
+  destination: Bruges
+  status: completed
 - id: flixbus-brussels-paris
   mode: Coach
   origin: Brussels South (Gare du Midi)
@@ -70,6 +99,12 @@ transport_legs:
   departure: '2026-03-29T11:40:00+02:00'
   arrival: '2026-03-29T16:00:00+02:00'
   status: booked
+- id: return-flight
+  mode: Flight via Frankfurt
+  origin: Paris Charles de Gaulle (CDG)
+  destination: Mumbai (BOM)
+  departure: '2026-04-04T10:30:00+02:00'
+  status: completed
 stays:
 - id: stay-amsterdam-hampton
   name: Hampton by Hilton Amsterdam / Arena Boulevard

@@ -24,6 +24,8 @@ TRIPS = ROOT / "trips"
 SCHEMA = ROOT / "schemas" / "trip.schema.json"
 TEMPLATES = ROOT / "templates"
 STALE_AFTER_DAYS = 180
+COST = re.compile(r"(\d+(?:\.\d+)?) +([A-Za-z]{3})")
+TEXT_FIELDS = {"Place", "Address", "Directions", "Duration", "Buffer", "Fallback", "Accessibility", "Notes", "Details"}
 DAY_HEADER = re.compile(r"^## (\d{4}-\d{2}-\d{2}) — (.+)$")
 ITEM_HEADER = re.compile(r"^### (Flexible|TBD|(?:[01]\d|2[0-3]):[0-5]\d(?:–(?:[01]\d|2[0-3]):[0-5]\d)?) — (.+)$")
 FIELD = re.compile(r"^\s*- \*\*([^*]+):\*\*\s*(.*)$")
@@ -140,7 +142,9 @@ def _parse_day_plans(markdown: str) -> list[dict[str, Any]]:
                               "Buffer": "buffer", "Notes": "details", "Details": "details"}[label]
                 target[last_field] = ""
                 continue
-            if value in ("", "TBD", "—"):
+            if value == "TBD" and label in TEXT_FIELDS:
+                value = "TBD"  # keep it, so the dashboard shows the gap
+            elif value in ("", "TBD", "—"):
                 last_field = ""
                 continue
             if label == "ID":
@@ -189,9 +193,10 @@ def _parse_day_plans(markdown: str) -> list[dict[str, Any]]:
                 target["booking_required"] = booking_required in ("yes", "true")
                 last_field = ""
             elif label == "Cost":
-                amount, _, currency = value.partition(" ")
-                if currency:
-                    target["estimated_cost"] = {"amount": float(amount), "currency": currency.upper()}
+                cost = COST.fullmatch(value)
+                if not cost:
+                    raise ValueError(f"Cost must look like '18 EUR' or TBD on Markdown line {line_number}.")
+                target["estimated_cost"] = {"amount": float(cost.group(1)), "currency": cost.group(2).upper()}
                 last_field = ""
             elif label == "Fallback":
                 target["fallback"] = value
@@ -205,6 +210,9 @@ def _parse_day_plans(markdown: str) -> list[dict[str, Any]]:
             continue
         if target is not None and last_field and line.startswith("  ") and line.strip():
             target[last_field] = f"{target.get(last_field, '')}\n{line.strip()}".strip()
+        elif target is not None and line.strip():
+            raise ValueError(f"Unrecognized itinerary text on Markdown line {line_number}; "
+                             "indent continuation lines by two spaces.")
     save_day()
 
     for day in days:
@@ -300,6 +308,10 @@ def _messages(trip_path: Path) -> tuple[list[str], list[str]]:
     _check_activity_overlaps(data.get("activities", []), errors, warnings)
     _check_day_plans(data.get("day_plans", []), window.get("timezone", "Etc/UTC"), errors, warnings, trip_dir)
     _check_markdown_links(trip_dir, errors)
+    for task in data.get("tasks", []):
+        due = _as_date(task.get("due_date"))
+        if due and due < date.today() and task["status"] in ("open", "in_progress"):
+            warnings.append(f"{task['id']}: task was due {due} and is still {task['status']}.")
     for question in data.get("open_questions", []):
         warnings.append(f"Open question: {question}")
     return errors, warnings
@@ -538,6 +550,7 @@ def _export_ics(data: dict[str, Any], output: Path) -> None:
         raise ValueError(f"Unknown trip timezone '{timezone_name}'.") from exc
 
     conference = data.get("conference")
+    day_item_ids = {item["id"] for plan in data.get("day_plans", []) for item in plan.get("items", [])}
     if conference:
         start = _as_date(conference["start_date"])
         end = _as_date(conference["end_date"])
@@ -567,7 +580,8 @@ def _export_ics(data: dict[str, Any], output: Path) -> None:
 
     for activity in data.get("activities", []):
         activity_date = _as_date(activity.get("date"))
-        if not activity_date:
+        covered_by_conference = conference and activity["name"] == conference["name"]
+        if not activity_date or activity["id"] in day_item_ids or covered_by_conference:
             continue
         timezone_name = activity.get("timezone") or data["trip_window"].get("timezone") or "Etc/UTC"
         try:
@@ -598,9 +612,10 @@ def _export_ics(data: dict[str, Any], output: Path) -> None:
                 end = datetime.combine(plan_date, time.fromisoformat(item["end_time"]), zone).astimezone(timezone.utc)
             else:
                 start, end = plan_date, plan_date + timedelta(days=1)
-            place = ", ".join(filter(None, [item.get("place"), plan["city"]]))
+            place = ", ".join(filter(None, [item.get("place") if item.get("place") != "TBD" else None, plan["city"]]))
             _event(calendar, f"{data['trip_id']}-{plan['id']}-{item['id']}@travel-planner.local",
-                   item["title"], start, end, place, "TENTATIVE", item.get("details", ""))
+                   item["title"], start, end, place,
+                   "CONFIRMED" if item.get("status") in ("booked", "completed") else "TENTATIVE", item.get("details", ""))
     for task in data.get("tasks", []):
         task_date = _as_date(task.get("due_date"))
         if not task_date:
@@ -729,7 +744,7 @@ def _export_days(data: dict[str, Any], output_dir: Path, force: bool) -> None:
     generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for day, items in sorted(by_day.items()):
         city = next((activity.get("city") for activity in data.get("activities", [])
-                     if activity.get("date") == day and activity.get("city")), None)
+                     if _as_date(activity.get("date")) == day and activity.get("city")), None)
         if not city:
             city = next((stop["name"] for stop in data.get("stops", [])
                          if _as_date(stop.get("arrival_date")) and _as_date(stop.get("departure_date"))
@@ -841,6 +856,13 @@ def _site_projection(data: dict[str, Any]) -> dict[str, Any]:
         "tasks": [{key: task[key] for key in ("id", "title", "due_date", "status")
                    if task.get(key) is not None}
                   for task in data.get("tasks", [])],
+        "budget": {
+            "base_currency": (data.get("budget") or {}).get("base_currency", ""),
+            "target_total": (data.get("budget") or {}).get("target_total"),
+            "entries": [{key: entry[key] for key in ("id", "category", "amount", "currency", "state")
+                         if entry.get(key) is not None}
+                        for entry in (data.get("budget") or {}).get("entries", [])],
+        },
     }
 
 
