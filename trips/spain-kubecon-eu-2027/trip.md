@@ -157,7 +157,7 @@ transport_legs:
   sources:
   - url: https://vacatis.com/montserrat-tickets
     checked_at: '2026-12-31'
-    note: EUR 28.80 return (2026 fare), about 90 minutes each way, hourly trains.
+    note: EUR 29.95 return for train plus rack railway (2027 fare, 4 zones), about 90 minutes each way, hourly trains.
   - url: https://www.cremallerademontserrat.cat/en/
     checked_at: '2026-12-31'
     note: Official rack railway site; trains leave from Placa d'Espanya.
@@ -251,26 +251,27 @@ stays:
   status: researched
   image_query: Seville Setas
   estimated_cost:
-    amount: 7761
+    amount: 8500
     currency: INR
   sources:
-  - url: https://www.booking.com/hotel/es/oasis-backpackers-hostel-sevilla.en-gb.html
-    checked_at: '2026-12-31'
-    note: 8-bed mixed dorm, per person for 2 nights. Free cancellation before 9 March 2027, nothing to pay until 7 March.
+  - url: https://www.hostelworld.com/hostels/p/43651/joy-setas-coworking/
+    checked_at: '2027-01-01'
+    note: 8-bed ensuite mixed dorm EUR 42.50 a night, EUR 85 for 2 nights (6-bed ensuite EUR 45 a night). Free cancellation up to 15 days before arrival; check whether the 15% deposit is refunded. Formerly Oasis Backpackers' Hostel.
 - id: stay-lisbon
-  name: LX Hostel (to confirm, not booked)
+  name: Lost Inn Lisbon Hostel (selected, not booked)
   city: Lisbon
   check_in: '2027-03-25'
   check_out: '2027-03-28'
-  status: researched
-  image_query: Lisbon Alcantara
+  status: selected
+  image_query: Lisbon Chiado Cais do Sodre
+  address: Beco dos Apóstolos 6, Lisboa
   estimated_cost:
-    amount: 6964
+    amount: 8532
     currency: INR
   sources:
-  - url: https://www.booking.com/hotel/pt/lx-factory-hostel.en-gb.html
-    checked_at: '2026-12-31'
-    note: Mixed dorm with breakfast, per person for 3 nights, taxes included. Free cancellation before 22 March 2027.
+  - url: https://www.hostelworld.com/hostels/p/73197/lost-inn-lisbon-hostel/
+    checked_at: '2027-01-01'
+    note: 4-bed mixed dorm EUR 73.32 for 3 nights, plus Lisbon city tax EUR 4 a night. Breakfast EUR 5 a day, not included. Free cancellation until 22 March 2027. Ages 16-50; card surcharge reported.
 activities:
 - id: maintainer-summit-2027
   name: CNCF Maintainer Summit Europe 2027
@@ -415,19 +416,12 @@ tasks:
   status: open
   requires_approval: false
   notes: Track it on the BLS site.
-- id: book-sevilla-sintra-tickets
-  title: 'Bookings: book Seville Alcazar and Sintra Pena Palace tickets'
-  due_date: '2027-02-15'
-  status: open
-  requires_approval: false
-  notes: Use the official sites. Alcazar 24 March (check Holy Week hours), Pena Palace 27 March (timed entry).
 - id: check-montserrat-tickets
-  title: 'Bookings: check Montserrat train times and basilica slots'
+  title: 'Bookings: check Montserrat train times'
   due_date: '2027-02-19'
   status: open
   requires_approval: false
-  notes: For 19 March. Slots open one month ahead. Train and rack railway EUR 28.80 (2026 fare); basilica EUR 9,
-    or EUR 12 with the Black Madonna.
+  notes: For 19 March. Train and rack railway EUR 29.95 (2027 fare). The ticket covers either the rack railway or the cable car, so choose before buying.
 - id: visa-collect
   title: 'Visa: collect the passport and check the visa'
   due_date: '2027-03-01'
@@ -459,8 +453,8 @@ tasks:
   status: open
   requires_approval: false
   notes: 'Madrid: pay from 7 March, cancel free before 9 March. Onefam, if held as a backup: pay from 15 March,
-    cancel free before 17 March. Valencia: pay from 16 March, cancel free before 18 March. Seville: pay from 7 March,
-    cancel free before 9 March. Lisbon: pay from 20 March, cancel free before 22 March.'
+    cancel free before 17 March. Valencia: pay from 16 March, cancel free before 18 March. Seville: cancel free up to 15 days
+    before arrival (about 8 March). Lisbon (Lost Inn): cancel free until 22 March.'
 - id: sim-install
   title: 'SIM: install the eSIM and download offline maps'
   due_date: '2027-03-07'
@@ -473,13 +467,37 @@ tasks:
   status: open
   requires_approval: false
   notes: Passport, visa, insurance, invitation letter, hotel and train confirmations. Carry paper copies.
+- id: book-picasso-free-ticket
+  title: 'Bookings: reserve the free Picasso Museum ticket'
+  due_date: '2027-03-14'
+  status: open
+  requires_approval: false
+  notes: Free Thursday tickets open the Sunday before at 10:00. Book on Sunday 14 March at 10:00 for Thursday 18 March, a slot from about 17:15. Also book the free Reina Sofia evening ticket before 10 March.
+- id: pack-and-street-reminders
+  title: 'Before departure: packing and street-smart reminders'
+  due_date: '2027-03-08'
+  status: open
+  requires_approval: false
+  notes: Pack shoes with good grip (wet pavement tiles in Lisbon are slippery) and a jacket with warm layers for evenings by the sea. In crowds keep phone and wallet in front pockets and never hang a bag on a chair back. In the week of travel, look up the Lisbon cruise-ship schedule to see which day will be most crowded.
+- id: kubecon-plan-sessions
+  title: 'KubeCon: pick sessions and a co-located event'
+  due_date: '2027-03-07'
+  status: open
+  requires_approval: false
+  notes: The session schedule is live on the KubeCon schedule page. Choose one Monday co-located event (or a morning and an afternoon half-day), star sessions for 16–18 March, and check the Maintainer Summit agenda after it is announced on 6 January 2027.
+- id: kubecon-side-events
+  title: 'KubeCon: check side events and parties'
+  due_date: '2027-03-01'
+  status: open
+  requires_approval: false
+  notes: Sponsor and community side events are not listed yet. The Luma calendar at luma.com/kubecon says it is launching soon; follow it and recheck from mid-February. Most parties need a free RSVP and fill up. The free evenings are Monday 15 and Wednesday 17 March; Tuesday has the KubeCrawl and Thursday the free Picasso slot. Cloud Native Rejekts is listed for 13–14 March in Barcelona, which clashes with the Madrid train and the Maintainer Summit.
 - id: track-personal-spending
   title: 'Money: keep traveler-funded spending within the INR 100,000 cap'
   due_date: '2027-03-13'
   status: open
   requires_approval: false
-  notes: Cap INR 100,000, target INR 95,000. Current estimates total INR 104,100, excluding the visa fee, Alcazar
-    and Montserrat basilica tickets, and bag fees. Add INR 4,358 if the company does not pay for 19 March.
+  notes: Cap INR 100,000, target INR 95,000. Current estimates total INR 103,900, excluding the visa fee
+    and bag fees. All sightseeing is free. Add INR 4,358 if the company does not pay for 19 March.
 budget:
   base_currency: INR
   target_total: 95000
@@ -495,8 +513,8 @@ budget:
     currency: INR
     state: estimate
   - id: budget-lodging-later
-    category: Seville and Lisbon hostels, 5 nights (live prices)
-    amount: 14700
+    category: Seville and Lisbon hostels, 5 nights (live prices, Lisbon city tax included)
+    amount: 17000
     currency: INR
     state: estimate
   - id: budget-intercity
@@ -524,11 +542,6 @@ budget:
     amount: 18000
     currency: INR
     state: estimate
-  - id: budget-attractions
-    category: Pena Palace and Rua Augusta Arch tickets (Seville Alcazar not priced yet)
-    amount: 2500
-    currency: INR
-    state: estimate
   - id: budget-insurance-data
     category: Travel insurance, mobile data, and essentials
     amount: 6000
@@ -540,19 +553,19 @@ budget:
     currency: INR
     state: estimate
 open_questions:
-- Current estimates total INR 104,100, above the INR 100,000 cap; Alcazar and Montserrat basilica tickets and flight bag fees are not included.
+- Current estimates total INR 103,900, above the INR 100,000 cap; flight bag fees are not included. Paid visits are excluded.
 - Confirm the company books the Hampton for 13-20 March (7 nights), including 19 March after KubeCon ends.
 - 'Confirm company flights: Mumbai to Madrid on 9 March (arriving 10 March) and Lisbon to Mumbai on 28 March.'
 - Confirm Maintainer Summit eligibility and separate registration approval.
 - Confirm both KubeCon passes are All-Access; the 15 March co-located events require it.
-- Confirm the Seville and Lisbon hostel choices; both are priced but not yet confirmed by the traveler.
+- Confirm the Seville hostel choice (JOY Setas); it is priced but not yet confirmed by the traveler.
 - Check the Seville-Lisbon bus times for 25 March (Holy Thursday) when they go on sale.
-- Recheck Seville Holy Week 2027 procession times and Alcazar hours when they are published.
+- Recheck Seville Holy Week 2027 procession times when they are published.
 ---
 
 # Europe-2027
 
-**Route: Madrid (Toledo) → Barcelona (Montserrat) → Valencia → Seville → Lisbon (Cascais, Sintra, Azenhas do Mar), 9–28 March 2027.** Sightseeing is mostly free; Seville and Sintra have one paid visit each. KubeCon tickets are held; no transport or lodging is booked.
+**Route: Madrid (Toledo) → Barcelona (Montserrat) → Valencia → Seville → Lisbon (Cascais, Sintra, Azenhas do Mar), 9–28 March 2027.** All sightseeing is free; paid visits are left out. KubeCon tickets are held; no transport or lodging is booked.
 
 ## Daily itinerary
 
@@ -575,7 +588,7 @@ open_questions:
 - **ID:** day-02
 - **City:** Madrid
 - **Timezone:** Europe/Madrid
-- **Summary:** Land, check in, and recover. If there is energy left, take a short evening walk to Plaza Mayor and have churros at San Ginés. Both are optional.
+- **Summary:** Land, reach the hostel and rest. If you have energy: a short walk to Plaza Mayor, churros, and Picasso's Guernica on the Reina Sofía's free evening.
 
 ### Flexible — Airport to the hostel, then rest
 - **ID:** arrive-madrid
@@ -587,10 +600,11 @@ open_questions:
 - **Booking required:** no
 - **Cost:** TBD
 - **Fallback:** Official taxi rank.
-- **Notes:** The flight time is not known yet. The two evening steps below are optional. Move them or skip them to fit the landing time.
+- **Notes:** The flight time is not known yet. The two evening steps below are optional. Move them or skip them to fit the landing time. Cheapest ways in from the airport: metro line 8 with a EUR 3 airport supplement on top of the ride, or the Exprés airport bus to Atocha for EUR 5, which runs all night; a fixed-fare taxi is EUR 33. Buy one Multi card (about EUR 2.50) and load a 10-trip ticket (EUR 7.30 in 2026; the 2027 price is not confirmed): the card can be shared, and the two of you need only about 5 metro rides each in Madrid, so skip the tourist pass. Pickpockets work Sol, Gran Vía, Callao and the airport metro line. Never hand your wallet to anyone claiming to be plain-clothes police, and ignore people with petitions to sign. Tap water is safe and tipping is optional. March in Madrid is about 14–18°C by day and 4–7°C at night, with some rain. Airport fares are from a travel blog, not the official site.
 - **Source:** https://www.hostelworld.com/hostels/p/94332/ok-hostel-madrid/ | checked: 2026-12-31 | note: Hostel address and nearest metro stops.
+- **Source:** https://lamaletainquieta.com/aeropuerto-madrid-centro/ | checked: 2027-01-01 | note: Airport metro supplement, Exprés bus and taxi fares; travel blog.
 
-### 18:00–19:00 — Short walk to Plaza Mayor
+### 17:30–18:15 — Short walk to Plaza Mayor
 - **ID:** madrid-plaza-mayor-evening
 - **Place:** Ok Hostel Madrid → Calle de Toledo → Plaza Mayor
 - **Image query:** Plaza Mayor Madrid evening
@@ -599,9 +613,9 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** Skip it and sleep. The same square is on tomorrow's route.
-- **Notes:** The square is open at all hours. Keep phones and wallets in front pockets in the crowd. The walking time is an estimate.
+- **Notes:** The square is open at all hours. Keep phones and wallets in front pockets in the crowd. The walking time is an estimate. For a cheap drink near the hostel, La Chata on Cava Baja is reported to serve a free tapa with each drink (from a June 2026 article; not checked).
 
-### 19:00–19:45 — Churros and chocolate at San Ginés
+### 18:15–18:50 — Churros and chocolate at San Ginés
 - **ID:** madrid-san-gines-churros
 - **Place:** Chocolatería San Ginés
 - **Address:** Pasadizo de San Ginés 5, 28013 Madrid
@@ -614,11 +628,24 @@ open_questions:
 - **Notes:** Listed as open 24 hours, so it works for a late landing too. Guides in 2026 give about EUR 4 to 6 for chocolate with six churros; check the board. It is vegetarian. Paid from the food budget.
 - **Source:** https://lamaletainquieta.com/churros-chocolate-madrid/ | checked: 2026-12-31 | note: Address, 24-hour opening and 2026 price range. Not an official site.
 
-## 2027-03-11 — Madrid on foot: Retiro, the old centre, and sunset at Debod
+### 19:00–20:30 — Optional: Guernica at the Reina Sofía, free evening
+- **ID:** madrid-reina-sofia
+- **Place:** Museo Reina Sofía
+- **Address:** Calle de Santa Isabel 52, 28012 Madrid
+- **Image query:** Reina Sofía museum Guernica Madrid
+- **Directions:** Only if you have landed and rested. Book the free evening ticket online first. The museum is next to Atocha station, about 20 minutes on foot from the hostel. Go straight to Picasso's Guernica on the second floor, then see the rooms around it.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If you are tired tonight, go on Thursday 11 March at 20:00, straight after the Prado; the two museums are 10 minutes apart.
+- **Notes:** Free entry Monday and Wednesday to Saturday 19:00–21:00; closed Tuesdays. A free ticket is still required, and last entry is 30 minutes before closing. How early free tickets are released is not confirmed. Walking time and the floor are from general knowledge.
+- **Source:** https://museoreinasofia.es/en/visit/opening-times/ | checked: 2027-01-01 | note: Official free-entry hours and ticket rule.
+
+## 2027-03-11 — Madrid on foot: Retiro, the old centre, and the Prado for free
 - **ID:** day-03
 - **City:** Madrid
 - **Timezone:** Europe/Madrid
-- **Summary:** Paseo del Prado and Retiro Park in the morning. A squid sandwich by Plaza Mayor for lunch. Then the old squares, Almudena Cathedral, Sabatini Gardens, and sunset at the Temple of Debod. Everything is free except lunch. Thursday.
+- **Summary:** Paseo del Prado and a Retiro loop in the morning, the old centre, Royal Palace gardens and Temple of Debod in the afternoon, then the Prado on its free evening.
 
 ### 09:30–10:15 — Paseo del Prado to Puerta de Alcalá
 - **ID:** madrid-prado-retiro-walk
@@ -666,7 +693,7 @@ open_questions:
 - **Cost:** 0 EUR
 - **Notes:** Puerta del Sol was seen on the way to lunch. All squares are open streets with no entry fee.
 
-### 15:30–16:15 — Almudena Cathedral and the Royal Palace from outside
+### 15:30–16:00 — Almudena Cathedral and the Royal Palace from outside
 - **ID:** madrid-almudena-cathedral
 - **Place:** Catedral de la Almudena → Plaza de la Armería
 - **Address:** Calle de Bailén 10, Madrid
@@ -679,7 +706,7 @@ open_questions:
 - **Notes:** The cathedral is free and open daily 10:00–20:30 from September to June. A donation of EUR 1 is suggested. It closes to visitors during services. The museum and dome cost extra and are not in the plan. The Royal Palace inside is paid; free palace hours for Indian passport holders are not confirmed, so see it from outside only.
 - **Source:** https://www.madridcitytourism.com/puntos-de-interes/catedral-de-la-almudena | checked: 2026-12-31 | note: Official tourism page. Address, hours, free entry and suggested donation.
 
-### 16:15–17:15 — Plaza de Oriente and Sabatini Gardens
+### 16:00–16:30 — Plaza de Oriente and Sabatini Gardens
 - **ID:** madrid-sabatini-gardens
 - **Place:** Plaza de Oriente → Jardines de Sabatini
 - **Address:** Calle de Bailén 2, Madrid
@@ -691,7 +718,7 @@ open_questions:
 - **Notes:** The gardens are free and listed as open every day. One guide gives 09:00–21:00 from October to April; the official page gives no hours.
 - **Source:** https://www.madridcitytourism.com/puntos-de-interes/jardines-de-sabatini | checked: 2026-12-31 | note: Official tourism page. Address and free entry.
 
-### 17:30–19:30 — Temple of Debod and sunset
+### 16:30–17:00 — Temple of Debod in daylight
 - **ID:** madrid-debod-sunset
 - **Place:** Plaza de España → Temple of Debod gardens
 - **Address:** Calle de Ferraz 1, Madrid
@@ -701,8 +728,21 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** Skip if tired.
-- **Notes:** The park and terrace are free and open. The inside of the temple is also free: Tuesday to Sunday 10:00–20:00 in winter, last entry 19:30. A free slot can be booked at madrid.es/debodreservas; without one, entry is not promised. Check the sunset time on the day. Bring a jacket; it gets cold and windy on the terrace.
+- **Notes:** The park and terrace are free and open. The inside of the temple is also free: Tuesday to Sunday 10:00–20:00 in winter, last entry 19:30. A free slot can be booked at madrid.es/debodreservas; without one, entry is not promised. Check the sunset time on the day. Bring a jacket; it gets cold and windy on the terrace. This is now a short daylight stop so that you reach the Prado for its free evening; the sunset here is dropped.
 - **Source:** https://www.madridcitytourism.com/puntos-de-interes/templo-de-debod | checked: 2026-12-31 | note: Official tourism page. Address, free entry, winter hours and booking link.
+
+### 17:30–20:00 — Prado Museum, free evening
+- **ID:** madrid-prado-free
+- **Place:** Museo del Prado, Goya entrance
+- **Address:** Calle de Ruiz de Alarcón 23, 28014 Madrid
+- **Image query:** Museo del Prado Madrid Goya entrance
+- **Directions:** From the Temple of Debod take the metro or a bus across the centre to the Prado, about 25 minutes; check the route on your map app. Join the free-entry queue at the Goya entrance by 17:30. Doors for free entry open at 18:00. Head first for Velázquez's Las Meninas, Goya's Black Paintings and Bosch's Garden of Earthly Delights.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If the queue is too long to get in by 18:45, walk 10 minutes to the Reina Sofía, which is free from 19:00.
+- **Notes:** Free Monday to Saturday 18:00–20:00, permanent collection only. Guides say the free ticket is given at the Goya entrance ticket office and that the weekday queue starts about 45 minutes before; sources disagree on whether it can be booked online. The official page could not be opened today.
+- **Source:** https://www.artvisitguide.com/prado-museum-madrid-free-admission/ | checked: 2027-01-01 | note: Free hours, Goya entrance and queue advice; third-party guide.
 
 ## 2027-03-12 — Toledo day trip: old town, bridges, and the river path
 - **ID:** day-04
@@ -719,7 +759,7 @@ open_questions:
 - **Booking required:** yes
 - **Cost:** 2321 INR
 - **Fallback:** Stay in Madrid if trains are full.
-- **Notes:** Fare covers both directions; 85% refundable.
+- **Notes:** Fare covers both directions; 85% refundable. Atocha has an X-ray bag check and Toledo trains board from the ground floor, so arrive 30 minutes early.
 - **Source:** https://www.thetrainline.com/en/train-times/madrid-to-toledo | checked: 2026-12-31 | note: Live fare and times.
 
 ### 09:55–10:20 — Walk in over the Alcántara bridge
@@ -767,10 +807,22 @@ open_questions:
 - **Booking required:** no
 - **Cost:** TBD
 - **Fallback:** If it is full or closed, eat a set lunch menu at another bar around Plaza de la Magdalena.
-- **Notes:** Carcamusas is a local pork and tomato stew, so it is not vegetarian. A 2026 guide gives EUR 8 to 12 for a portion to share and EUR 15 to 20 for the set menu. One listing gives lunch hours of 13:00–16:00; opening hours and the closing day are not confirmed. Paid from the food budget.
+- **Notes:** Carcamusas is a local pork and tomato stew, so it is not vegetarian. A 2026 guide gives EUR 8 to 12 for a portion to share and EUR 15 to 20 for the set menu. One listing gives lunch hours of 13:00–16:00; opening hours and the closing day are not confirmed. Paid from the food budget. A weekday menú del día (set lunch, roughly 13:00–16:00, about EUR 15 on the 2026 national average) is the best-value meal in Spain; ask if they have one.
 - **Source:** https://lamaletainquieta.com/carcamusas-toledo/ | checked: 2026-12-31 | note: Address, 2026 prices and the tip to arrive before 13:30. Not an official site.
 
-### 14:30–16:00 — Jewish Quarter and the Tránsito viewpoint
+### 14:30–15:40 — Mirador del Valle, the classic view of Toledo
+- **ID:** toledo-mirador-valle
+- **Place:** Plaza de Zocodover → Mirador del Valle
+- **Image query:** Mirador del Valle Toledo view
+- **Directions:** Walk back to Plaza de Zocodover and take city bus line 71. Get off at the stop "Carretera Circunvalación (Mirador Ermita)". The viewpoint faces the whole old town across the river, with the cathedral and the Alcázar on the skyline. Check the time of the bus back before you leave the stop.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** TBD
+- **Fallback:** If the bus times do not fit, skip it; the Tránsito balcony later gives a river view for free.
+- **Notes:** The viewpoint is open and free. The bus fare and timetable for line 71 are not confirmed; pay the driver.
+- **Source:** https://findit.city/en/spain/toledo/transport/bus/71 | checked: 2027-01-01 | note: Line 71 route and the Mirador stop; third-party listing.
+
+### 15:45–16:40 — Jewish Quarter and the Tránsito viewpoint
 - **ID:** toledo-jewish-quarter
 - **Place:** Calle Santo Tomé → Paseo del Tránsito → Monasterio de San Juan de los Reyes
 - **Address:** Calle de los Reyes Católicos 17, 45002 Toledo
@@ -779,10 +831,11 @@ open_questions:
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
-- **Notes:** The synagogues, the Santo Tomé church and the monastery cloister are paid visits and are not in the plan. The address is for the monastery. Marzipan is sold in shops on Calle Santo Tomé if you want a small sweet.
+- **Notes:** The synagogues, the Santo Tomé church and the monastery cloister are paid visits and are not in the plan. The address is for the monastery. Marzipan is sold in shops on Calle Santo Tomé if you want a small sweet. Toledo is famous for marzipan. Buy a few pieces by weight at Obrador Santo Tomé, Calle Santo Tomé 3, listed as open 09:00–21:00 daily. Very cheap boxes (around EUR 15 a kilo) in the Zocodover window shops are factory-made.
 - **Source:** https://lamaletainquieta.com/miradores-puentes-toledo/ | checked: 2026-12-31 | note: Paseo del Tránsito balcony and how to reach it. Not an official site.
+- **Source:** https://lamaletainquieta.com/mazapan-toledo/ | checked: 2027-01-01 | note: Marzipan shop address, hours and buying advice; travel blog.
 
-### 16:00–17:45 — San Martín bridge and the river path back
+### 16:40–18:10 — San Martín bridge and the river path back
 - **ID:** toledo-river-path
 - **Place:** Puerta del Cambrón → Puente de San Martín → Senda Ecológica del Tajo → Puente de Alcántara → Toledo station
 - **Image query:** Puente de San Martín Toledo
@@ -791,7 +844,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If the path is closed, wet or you are tired, walk back through the old town to Zocodover instead, about 20 minutes, and take the bus or walk down to the station.
-- **Notes:** The path is flat and paved, 3.5 km between the two bridges, and takes 45 minutes to 1 hour. Both bridges are free and open at all hours. Start the path by 16:45 at the latest. Path closures after heavy rain are not confirmed either way; ask at the tourist office in the morning.
+- **Notes:** The path is flat and paved, 3.5 km between the two bridges, and takes 45 minutes to 1 hour. Both bridges are free and open at all hours. Start the path by 16:45 at the latest. Path closures after heavy rain are not confirmed either way; ask at the tourist office in the morning. Keep a steady pace: this now ends 35 minutes before the 18:45 train.
 - **Source:** https://lamaletainquieta.com/rio-tajo-toledo/ | checked: 2026-12-31 | note: Path length, surface, walking time and access by Puerta del Cambrón. Not an official site.
 
 ### 18:45–19:19 — Train back from Toledo
@@ -821,7 +874,7 @@ open_questions:
 - **Cost:** TBD
 - **Notes:** Whether bag storage is free is not confirmed; ask the day before.
 
-### 10:30–11:45 — Anglona garden and Las Vistillas viewpoint
+### 10:30–11:00 — Anglona garden and Las Vistillas viewpoint
 - **ID:** madrid-la-latina-walk
 - **Place:** Plaza de la Paja → Jardín del Príncipe de Anglona → Jardín de las Vistillas
 - **Address:** Plaza de la Paja 6, Madrid
@@ -834,6 +887,18 @@ open_questions:
 - **Notes:** The Anglona garden is free and open every day, 10:00–22:00 from March to September. The Vistillas garden is free with open access. The address is for the Anglona garden. Walking times are estimates.
 - **Source:** https://www.madridcitytourism.com/puntos-de-interes/jardines-del-principe-de-anglona | checked: 2026-12-31 | note: Official tourism page. Address, free entry and hours.
 - **Source:** https://www.madridcitytourism.com/puntos-de-interes/jardin-de-las-vistillas | checked: 2026-12-31 | note: Official tourism page. Address, free access and the view.
+
+### 11:10–11:45 — Changing of the guard at the Royal Palace
+- **ID:** madrid-guard-change
+- **Place:** Royal Palace, Puerta del Príncipe (Calle de Bailén)
+- **Image query:** Royal Palace Madrid changing of the guard
+- **Directions:** From Las Vistillas walk north over the viaduct on Calle de Bailén, about 10 minutes. The Puerta del Príncipe is the palace gate on Calle de Bailén. Watch the sentries and horse guards change, then walk back to La Latina for lunch.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If it is cancelled, spend the time in the Anglona garden as first planned.
+- **Notes:** Free, no ticket. Held Wednesdays and Saturdays 11:00–14:00 from September to June; cancelled in rain or for official events. The 2027 calendar is not confirmed.
+- **Source:** https://lamaletainquieta.com/cambio-guardia-palacio-real/ | checked: 2027-01-01 | note: Days, hours and gate; travel blog, not official.
 
 ### 12:00–12:45 — Early lunch at Mercado de la Cebada
 - **ID:** madrid-cebada-lunch
@@ -868,8 +933,9 @@ open_questions:
 - **Booking required:** yes
 - **Cost:** 2610 INR
 - **Fallback:** Any later train the same day.
-- **Notes:** Non-refundable; changes cost 30% of the fare. Bags: one 55x35x25 cm and one 36x27x15 cm.
+- **Notes:** Non-refundable; changes cost 30% of the fare. Bags: one 55x35x25 cm and one 36x27x15 cm. On arrival at Sants, buy a T-casual (10 rides, EUR 13.60, one person per card) at the machine before taking the metro to the hotel: a EUR 3 single ticket allows no transfer. The card is not valid at the airport metro stations. Sants is a pickpocket hotspot, so carry your bag in front. Ouigo boarding at Atocha: be there 30 minutes early; access closes 5 minutes before departure. Bag limits are 55x35x25 cm plus 36x27x15 cm.
 - **Source:** https://www.thetrainline.com/en/train-times/madrid-to-barcelona | checked: 2026-12-31 | note: Live fare and times.
+- **Source:** https://www.ouigo.com/es/condiciones-generales-de-transporte-ouigo | checked: 2027-01-01 | note: Official Ouigo boarding time and bag sizes.
 
 ### 19:00–20:00 — Check into the Hampton
 - **ID:** barcelona-hotel-checkin
@@ -885,11 +951,12 @@ open_questions:
 - **ID:** barcelona-arrival-dinner
 - **Place:** Plaça d'Europa area
 - **Image query:** Dinner and groceries near the hotel Barcelona
-- **Directions:** Eat nearby and buy breakfast, water, and snacks; many shops close on Sunday. Buy a T-casual (10 rides, one person) for the week.
+- **Directions:** Eat nearby and buy breakfast, water, and snacks; many shops close on Sunday.
 - **Booking status:** proposed
 - **Booking required:** no
-- **Cost:** 13 EUR
-- **Source:** https://www.tmb.cat/en/barcelona-fares-metro-bus | checked: 2026-12-31 | note: T-casual EUR 13; 2027 fares may differ.
+- **Cost:** 13.6 EUR
+- **Source:** https://www.tmb.cat/en/barcelona-fares-metro-bus/transport-ticket-fares | checked: 2027-01-01 | note: T-casual EUR 13.60 in 2027; one person per card.
+- **Notes:** The cost shown is one T-casual. The week uses about 20 rides each if you take the metro to the venue every morning, so either walk the commute or expect to buy a second card (another EUR 13.60).
 
 ## 2027-03-14 — CNCF Maintainer Summit
 - **ID:** day-06
@@ -908,7 +975,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** Walk the whole way round the outside of the venue. The walking time is not confirmed, so leave early the first time.
-- **Notes:** The metro uses one ride of the T-casual. The KubeCon page lists only the North Access. The South Access on Av. Joan Carles I is closer to the hotel, but it is not confirmed as open for this event.
+- **Notes:** The metro uses one ride of the T-casual. The KubeCon page lists only the North Access. The South Access on Av. Joan Carles I is closer to the hotel, but it is not confirmed as open for this event. Barcelona pickpockets are most active on metro lines L1, L3 and L5, at Sants, Plaça Catalunya, Diagonal and Sagrada Família, at 08:00–09:30 and 17:00–20:00. Watch for a crush at the train doors and a bump from behind; keep your bag in front and never on a chair back. If robbed, block your cards, then get a signed police report (call 112). Do not eat on La Rambla or anywhere with photo menus on the pavement. March here is about 15–18°C by day and 7–10°C at night.
 - **Source:** https://guestevents.firabarcelona.com/app/uploads/2026/07/gv-howtogethere-overall-2021_01.07.26-2.pdf | checked: 2026-12-31 | note: Fira map: North Access at C/ Foc 37, 5 minutes on foot from Fira metro.
 - **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/attend/venue-travel/ | checked: 2026-12-31 | note: North Access entrance; L9 Sud stations Fira and Europa | Fira.
 
@@ -916,14 +983,27 @@ open_questions:
 - **ID:** maintainer-summit-2027
 - **Place:** Fira Gran Via North Access
 - **Image query:** CNCF Maintainer Summit
-- **Directions:** Enter at Carrer del Foc 37. Collect the badge first; carry registration approval and ID. The 2027 agenda and start time are not yet published.
+- **Directions:** Enter at Carrer del Foc 37. Collect the badge first (pickup 08:30–17:30 on Sunday); carry registration approval and ID. The agenda and start time are not published yet; CNCF says the schedule will be announced on 6 January 2027.
 - **Booking status:** selected
 - **Booking required:** yes
 - **Cost:** TBD
 - **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/features-add-ons/maintainer-summit/ | checked: 2026-12-31 | note: Date, venue, and eligibility.
-- **Notes:** A KubeCon ticket alone is not enough; the Summit needs separate approval.
+- **Notes:** A KubeCon ticket alone is not enough; the Summit needs separate approval. The format is mostly unconference: a main track, growing contributors, CI/CD and distribution, and 35-minute project meetings. Whether lunch or an evening reception is included is not stated. The times in this step are placeholders until the schedule is out.
 
-### 18:30–19:20 — Plaça Reial to the Cathedral
+### 18:30–19:15 — Roman Barcelona under Plaça del Rei, free on Sunday
+- **ID:** barcelona-muhba
+- **Place:** MUHBA Plaça del Rei
+- **Address:** Plaça del Rei, 08002 Barcelona
+- **Image query:** MUHBA Plaça del Rei Roman ruins Barcelona
+- **Directions:** Take the metro to Jaume I. The museum entrance is on Plaça del Rei. A lift takes you below the square to walk through the streets, laundries and wine works of Roman Barcino.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If it is closed or needs a booking you do not have, do the full Gothic Quarter walk from Plaça Reial instead.
+- **Notes:** Free every Sunday from 15:00. The city page lists Sunday hours 10:00–20:00, but one ticket site lists a 14:30 close, and whether a free booking is needed is not confirmed. Check the museum site that week.
+- **Source:** https://www.barcelona.cat/museuhistoria/en/centres-opening-times-0 | checked: 2027-01-01 | note: Official hours and free Sunday afternoons.
+
+### 19:15–19:40 — Plaça Reial to the Cathedral
 - **ID:** barcelona-gothic-born
 - **Place:** Las Ramblas → Plaça Reial → Pont del Bisbe → Plaça de Sant Felip Neri → Barcelona Cathedral
 - **Image query:** Pont del Bisbe Gothic Quarter Barcelona
@@ -932,12 +1012,12 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** Eat near the hotel if the Summit runs late.
-- **Notes:** See the Cathedral from the square only; going inside is paid. Sunset is around 19:00. Watch your phone and bag on Las Ramblas and near the Cathedral.
+- **Notes:** See the Cathedral from the square only; going inside is paid. Sunset is around 19:00. Watch your phone and bag on Las Ramblas and near the Cathedral. Shortened to make room for the Roman city: start at the Cathedral square and Pont del Bisbe, which are next to Plaça del Rei, and leave Plaça Reial for another evening.
 - **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/attend/venue-travel/ | checked: 2026-12-31 | note: Venue entrance and transport.
 - **Source:** https://barcelonaurbana.com/en/blog/gothic-quarter-barcelona-walking-route | checked: 2026-12-31 | note: Route from the Cathedral by Carrer del Bisbe and Carrer de Sant Sever to Sant Felip Neri; stops are within 10 minutes of each other.
 - **Source:** https://catedralbcn.org/en/ | checked: 2026-12-31 | note: Cathedral address Pla de la Seu s/n.
 
-### 19:20–19:50 — Santa Maria del Mar and Passeig del Born
+### 19:40–20:05 — Santa Maria del Mar and Passeig del Born
 - **ID:** barcelona-born-santa-maria
 - **Place:** Santa Maria del Mar → Passeig del Born
 - **Address:** Plaça de Santa Maria, 1, 08003 Barcelona
@@ -947,10 +1027,10 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** Skip this and go straight to dinner if you are tired.
-- **Notes:** Several listings say the church is open until 20:30 and free after 18:00, but Sunday hours are not confirmed. The outside is enough.
+- **Notes:** Several listings say the church is open until 20:30 and free after 18:00, but Sunday hours are not confirmed. The outside is enough. Entry to the church is reported as free outside its paid visiting hours, which end at 18:00, so go inside.
 - **Source:** https://barcelonahacks.com/basilica-de-santa-maria-del-mar/ | checked: 2026-12-31 | note: Third-party listing of address and hours; sources differ on paid hours.
 
-### 19:50–20:50 — Tapas at Bormuth
+### 20:05–21:00 — Tapas at Bormuth
 - **ID:** barcelona-born-dinner
 - **Place:** Bormuth
 - **Address:** Carrer del Rec 31, 08003 Barcelona
@@ -983,15 +1063,16 @@ open_questions:
 - **Notes:** Leave earlier if you still need a badge; pickup opens at 07:30. The metro uses one ride of the T-casual.
 - **Source:** https://guestevents.firabarcelona.com/app/uploads/2026/07/gv-howtogethere-overall-2021_01.07.26-2.pdf | checked: 2026-12-31 | note: Fira map: North Access at C/ Foc 37, 5 minutes on foot from Fira metro.
 
-### 09:00–17:45 — KubeCon co-located events
+### 09:30–18:00 — KubeCon co-located events
 - **ID:** kubecon-europe-2027
 - **Place:** Fira Gran Via
 - **Image query:** KubeCon co-located events
-- **Directions:** Badge pickup opens at 07:30; events start at 09:30. Lunch is not provided. Rooms are still to be announced.
+- **Directions:** Badge pickup 07:30–17:30. Co-located events start at 09:30 and the full-day ones end at 18:00. Pick one event, or one morning and one afternoon half-day. Lunch for the lightning-talk track is "on own" at 12:55–13:40; the co-located page marks its breaks and lunch as for All-Access pass holders.
 - **Booking status:** booked
 - **Booking required:** no
 - **Cost:** TBD
-- **Notes:** Co-located events need an All-Access pass. Project Lightning Talks also run today.
+- **Notes:** Co-located events need an All-Access pass. Project Lightning Talks also run today. If the conference gives no lunch today, look for a menú del día nearby (about EUR 16 on the 2026 Catalonia average). Full day 09:30–18:00: Agentics Day: MCP + Agents, ArgoCon, BackstageCon, Cloud Native AI + Inference Day, Observability Day, Open Source SecurityCon, Open Sovereign AI + Cloud Day, Platform Engineering Day. Morning 09:30–13:00: Buildpacks Summit, CiliumCon, FluxCon, KeycloakCon, OpenTofu Day. Afternoon 13:50–18:00: Kubernetes on Edge Day, NeoCloudCon, OpenShellCon. Project Lightning Talks run 10:00–17:41 in Hall 8.0 and are open to every pass. No official evening event is listed today.
+- **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/co-located-events/cncf-hosted-co-located-schedule/ | checked: 2027-01-01 | note: Official co-located events list and times for Monday 15 March.
 
 ### 18:45–19:30 — Passeig de Gràcia and Gaudí façades
 - **ID:** barcelona-passeig-gracia
@@ -1055,16 +1136,17 @@ open_questions:
 - **ID:** kubecon-main-day-1
 - **Place:** Fira Gran Via
 - **Image query:** KubeCon day 1
-- **Directions:** Registration opens at 08:00; keynotes at 09:30; Solutions Showcase from 11:15; lunch 13:20.
+- **Directions:** Registration from 08:00. Keynotes 09:30–11:15 in Hall 6. Coffee 11:15–12:00. Solutions Showcase 11:15–17:45 in Halls 5 and 7. Sessions 12:00–13:20. Lunch 13:20–15:20. Sessions 15:20–16:40, coffee 16:40–17:10, then sessions 17:10–17:40 and 18:00–18:30.
 - **Booking status:** booked
 - **Booking required:** no
 - **Cost:** TBD
+- **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/ | checked: 2027-01-01 | note: Official schedule, Tuesday 16 March; some block times read from a page summary.
 
-### 18:30 — KubeCrawl and CloudNativeFest
+### 18:30–20:00 — KubeCrawl and CloudNativeFest
 - **ID:** kubecon-kubecrawl
 - **Place:** Fira Gran Via Solutions Showcase
 - **Image query:** KubeCrawl and CloudNativeFest Barcelona
-- **Directions:** Stay at the venue after the last session. The end time is not listed. Keep the rest of the night free.
+- **Directions:** Stay at the venue after the last session. It runs 18:30–20:00 in the Solutions Showcase, Halls 5 and 7, with food and drinks at the sponsor booths, so it can serve as dinner. No separate registration is listed.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
@@ -1087,7 +1169,7 @@ open_questions:
 - **ID:** day-09
 - **City:** Barcelona
 - **Timezone:** Europe/Madrid
-- **Summary:** Keynotes and sessions. Then Port Vell, the Barceloneta beach walk at dusk, and cheap tapas at Bar Jai-Ca.
+- **Summary:** Conference day. In the evening, the Sagrada Família and Sant Pau from outside, and dinner on Avinguda de Gaudí.
 - **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/ | checked: 2026-12-31 | note: Official schedule.
 
 ### 08:30–09:00 — Hotel to the Fira North Access
@@ -1107,53 +1189,52 @@ open_questions:
 - **ID:** kubecon-main-day-2
 - **Place:** Fira Gran Via
 - **Image query:** KubeCon day 2
-- **Directions:** Keynotes at 09:30; Solutions Showcase from 11:00; lunch 12:50; last sessions start at 17:30.
+- **Directions:** Registration from 08:30. Keynotes 09:30–11:00. Coffee 11:00–11:30. Solutions Showcase 11:00–17:30. Sessions and lightning talks from 11:30. Lunch 12:50–14:50, with poster sessions 13:50–14:50. Coffee 16:10–16:40. The last sessions run 17:30–18:00.
 - **Booking status:** booked
 - **Booking required:** no
 - **Cost:** TBD
+- **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/ | checked: 2027-01-01 | note: Official schedule, Wednesday 17 March.
 
-### 18:45–19:15 — Port Vell and Passeig de Joan de Borbó
-- **ID:** barcelona-barceloneta
-- **Place:** Barceloneta metro → Palau de Mar → Port Vell → Passeig de Joan de Borbó
-- **Image query:** Port Vell Barcelona harbour evening
-- **Directions:** FGC to Plaça Espanya, metro L1 to Urquinaona, then L4 to Barceloneta. Walk past the Palau de Mar building to the harbour. Follow Passeig de Joan de Borbó beside the boats down to the beach.
+### 18:45–19:30 — Sagrada Família
+- **ID:** barcelona-sagrada-familia
+- **Place:** Sagrada Família → Plaça de Gaudí
+- **Image query:** Sagrada Família Barcelona
+- **Directions:** Metro L9 Sud from Europa | Fira to Collblanc, then L5 to Sagrada Família. Walk round the outside to see both main façades. The best view is across the pond in Plaça de Gaudí.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
-- **Fallback:** Stay near the hotel if it is wet or windy.
-- **Notes:** Sunset is around 19:00, so you walk the harbour in the last light. Skip the restaurants on this street; they are the tourist ones.
-- **Source:** https://barcelonaurbana.com/en/blog/barceloneta-port-olimpic-walking-route | checked: 2026-12-31 | note: Start at L4 Barceloneta; Passeig de Joan de Borbó leads to the beach.
+- **Notes:** Going inside is optional and paid; tickets are sold online only. Park Güell is left out because visitor entry ends at 15:30, during the conference.
+- **Source:** https://sagradafamilia.org/en/schedules-how-to-get | checked: 2026-12-31 | note: March weekdays 09:00–19:00; metro L2 and L5.
 
-### 19:15–20:00 — Sant Miquel beach and the promenade
-- **ID:** barcelona-barceloneta-promenade
-- **Place:** Platja de Sant Miquel → L'Estel Ferit → Passeig Marítim
-- **Image query:** L'Estel Ferit Barceloneta sculpture
-- **Directions:** At the end of Passeig de Joan de Borbó, step onto Sant Miquel beach. Find L'Estel Ferit, a tower of four stacked iron and glass cubes, and walk round it. Then walk along the Passeig Marítim promenade as far as you like and turn back.
+### 19:30–20:10 — Avinguda de Gaudí to Sant Pau
+- **ID:** barcelona-sant-pau-exterior
+- **Place:** Avinguda de Gaudí → Sant Pau Recinte Modernista
+- **Address:** Carrer de Sant Antoni Maria Claret, 167, 08025 Barcelona
+- **Image query:** Sant Pau Recinte Modernista Barcelona exterior
+- **Directions:** From the Sagrada Família, walk up Avinguda de Gaudí, a wide walking street. It takes 10 to 15 minutes. The old hospital's brick and tile entrance pavilion faces you at the top. Look back down the street for the view of the Sagrada Família towers.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
-- **Fallback:** Cut the promenade short and go to dinner early if it is cold or windy.
-- **Notes:** It will be dark by the end; stay on the lit promenade. Bring a warm layer; the sea wind is cold in March.
-- **Source:** https://barcelonaurbana.com/en/blog/barceloneta-port-olimpic-walking-route | checked: 2026-12-31 | note: L'Estel Ferit at Platja de Sant Miquel; the Passeig Marítim runs 1.5 km to Port Olímpic.
+- **Fallback:** Skip this and go straight to dinner if the conference ran late.
+- **Notes:** See it from the street and the gate only; the visit inside is paid. Do not walk into the working hospital next door.
+- **Source:** https://www.barcelona-tickets.com/sant-pau-hospital-barcelona/location-getting-there-directions/ | checked: 2026-12-31 | note: Third-party guide: address and the 10-minute walk up Avinguda de Gaudí.
 
-### 20:00–21:00 — Tapas at Bar Jai-Ca
-- **ID:** barcelona-barceloneta-dinner
-- **Place:** Bar Jai-Ca
-- **Address:** Carrer de Ginebra, 13, 08003 Barcelona
-- **Image query:** bomba tapa Barceloneta
-- **Directions:** Walk a few streets inland from the beach into the old fishermen's quarter, past Plaça de la Barceloneta and the church of Sant Miquel del Port. After dinner, take metro L4 from Barceloneta to Urquinaona, L1 to Espanya, then FGC to Europa | Fira. You should be back by about 21:45.
+### 20:15–21:00 — Dinner near Avinguda de Gaudí
+- **ID:** barcelona-gaudi-dinner
+- **Place:** Avinguda de Gaudí
+- **Image query:** Avinguda de Gaudí Barcelona terrace
+- **Directions:** Avinguda de Gaudí is the pedestrian street between the Sagrada Família and Sant Pau, lined with cafés and bars. Check the menu prices at the door and choose a set menu or tapas.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** TBD
-- **Fallback:** Eat near the hotel if the bar is full.
-- **Notes:** A June 2026 menu record shows the bomba (a meat and potato ball) at EUR 3.10, ham croquettes at EUR 1.70 each, and bravas at EUR 5.30; check the menu. Listings agree it opens on Wednesdays but differ on closing time. La Bombeta nearby is closed on Wednesdays. Paid from the food budget.
-- **Source:** https://mesprestiges.com/en/barcelona/places/bar-jai-ca | checked: 2026-12-31 | note: Address, daily 09:00–23:00, and June 2026 menu prices.
+- **Fallback:** Buy food at a supermarket near the hotel.
+- **Notes:** No place is named because none was checked. Paid from the food budget.
 
 ## 2027-03-18 — KubeCon day 3
 - **ID:** day-10
 - **City:** Barcelona
 - **Timezone:** Europe/Madrid
-- **Summary:** Shorter last day. Then the Sagrada Família from outside, Sant Pau, the Montjuïc terrace, the Magic Fountain, and pintxos in Poble-sec.
+- **Summary:** Last conference day, ending 16:30. Then the Picasso Museum on its free afternoon, Montjuïc, the Magic Fountain and pintxos.
 - **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/ | checked: 2026-12-31 | note: Official schedule.
 
 ### 08:30–09:00 — Hotel to the Fira North Access
@@ -1173,40 +1254,30 @@ open_questions:
 - **ID:** kubecon-main-day-3
 - **Place:** Fira Gran Via
 - **Image query:** KubeCon day 3
-- **Directions:** Keynotes at 09:30; lunch 12:50; the last sessions listed start at 16:00.
+- **Directions:** Registration 08:30–16:30. Keynotes 09:30–11:00. Coffee 11:00–11:30. The Solutions Showcase closes early, at 14:30, so visit booths before then. Sessions at 11:30 and 12:20, lunch from 12:50, then sessions at 14:20, 15:10 and 16:00. No closing keynote or closing party is listed.
 - **Booking status:** booked
 - **Booking required:** no
 - **Cost:** TBD
+- **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/ | checked: 2027-01-01 | note: Official schedule, Thursday 18 March.
 
-### 17:15–18:00 — Sagrada Família
-- **ID:** barcelona-sagrada-familia
-- **Place:** Sagrada Família → Plaça de Gaudí
-- **Image query:** Sagrada Família Barcelona
-- **Directions:** Metro L9 Sud from Europa | Fira to Collblanc, then L5 to Sagrada Família. Walk round the outside to see both main façades. The best view is across the pond in Plaça de Gaudí.
+### 17:15–18:45 — Picasso Museum, free Thursday afternoon
+- **ID:** barcelona-picasso
+- **Place:** Museu Picasso
+- **Address:** Carrer de Montcada 15-23, 08003 Barcelona
+- **Image query:** Museu Picasso Barcelona Carrer Montcada
+- **Directions:** Take the metro from the venue to Jaume I and walk 5 minutes to Carrer de Montcada. Show the free ticket you booked on Sunday. The museum closes at 19:00.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
-- **Notes:** Going inside is optional and paid; tickets are sold online only. Park Güell is left out because visitor entry ends at 15:30, during the conference.
-- **Source:** https://sagradafamilia.org/en/schedules-how-to-get | checked: 2026-12-31 | note: March weekdays 09:00–19:00; metro L2 and L5.
-
-### 18:00–18:40 — Avinguda de Gaudí to Sant Pau
-- **ID:** barcelona-sant-pau-exterior
-- **Place:** Avinguda de Gaudí → Sant Pau Recinte Modernista
-- **Address:** Carrer de Sant Antoni Maria Claret, 167, 08025 Barcelona
-- **Image query:** Sant Pau Recinte Modernista Barcelona exterior
-- **Directions:** From the Sagrada Família, walk up Avinguda de Gaudí, a wide walking street. It takes 10 to 15 minutes. The old hospital's brick and tile entrance pavilion faces you at the top. Look back down the street for the view of the Sagrada Família towers.
-- **Booking status:** proposed
-- **Booking required:** no
-- **Cost:** 0 EUR
-- **Fallback:** Skip this and go straight to Plaça d'Espanya if the conference ran late.
-- **Notes:** See it from the street and the gate only; the visit inside is paid. Do not walk into the working hospital next door.
-- **Source:** https://www.barcelona-tickets.com/sant-pau-hospital-barcelona/location-getting-there-directions/ | checked: 2026-12-31 | note: Third-party guide: address and the 10-minute walk up Avinguda de Gaudí.
+- **Fallback:** If you could not get a free ticket, walk the Born lanes and Parc de la Ciutadella nearby, then go to Montjuïc as planned.
+- **Notes:** Free on Thursdays 16:00–19:00 with a reservation. Free tickets open the Sunday before at 10:00, so book on Sunday 14 March at 10:00. Whether late slots stay available is not confirmed.
+- **Source:** https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours | checked: 2027-01-01 | note: Official free Thursday hours and booking rule.
 
 ### 19:15–20:00 — Montjuïc and Plaça d'Espanya evening
 - **ID:** barcelona-montjuic-walk
 - **Place:** Plaça d'Espanya → Avinguda de la Reina Maria Cristina → Palau Nacional terrace
 - **Image query:** Palau Nacional Montjuïc view Plaça d'Espanya dusk
-- **Directions:** Metro L5 from Sant Pau | Dos de Maig to Diagonal, then L3 to Espanya. Walk between the two tall towers and up Avinguda de la Reina Maria Cristina. Climb the steps to the open terrace in front of the Palau Nacional. The outdoor escalators help when they are running. Look back over the avenue and the city.
+- **Directions:** From the Picasso Museum take the metro from Jaume I to Espanya, changing lines once; check the route on your map app. Walk between the two tall towers and up Avinguda de la Reina Maria Cristina. Climb the steps to the open terrace in front of the Palau Nacional. The outdoor escalators help when they are running. Look back over the avenue and the city.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
@@ -1225,7 +1296,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If the fountain is off, stay on the terrace for the night view and go to dinner early.
-- **Notes:** The city lists shows from 1 November to 31 March on Thursday, Friday, and Saturday, 20:00–21:00. Today is a Thursday. The fountain has been switched off before during drought and works, so check the city page that week. It gets crowded; keep your phone and bag close.
+- **Notes:** The city lists shows from 1 November to 31 March on Thursday, Friday, and Saturday, 20:00–21:00. Today is a Thursday. The fountain has been switched off before during drought and works, so check the city page that week. It gets crowded; keep your phone and bag close. Reports disagree on the winter show time (20:00–21:00 or 21:00–22:00), so recheck the city page that week.
 - **Source:** https://barcelona.cat/en/what-to-do-in-bcn/magic-fountain/magic-fountains-show-times | checked: 2026-12-31 | note: Official winter timetable: Thu–Sat, 20:00–21:00, 1 November to 31 March.
 
 ### 20:35–21:15 — Pintxos on Carrer de Blai
@@ -1256,7 +1327,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If you miss the train, take the next one about an hour later and shorten the Santa Cova walk.
-- **Notes:** The R5 is listed as a line that serves Europa | Fira. Ask at the station whether your train stops there and whether you can buy the Montserrat ticket there; if so, you can board without going into the city. This is not confirmed. Pack lunch, water, and a warm layer; it is colder on the mountain. Wear shoes with grip.
+- **Notes:** The R5 is listed as a line that serves Europa | Fira. Ask at the station whether your train stops there and whether you can buy the Montserrat ticket there; if so, you can board without going into the city. This is not confirmed. Pack lunch, water, and a warm layer; it is colder on the mountain. Wear shoes with grip. FGC says the combined Montserrat ticket is sold at all stations on this line, so you can buy it and board the R5 at Europa | Fira without going into Plaça Espanya; check the ticket machine there the day before.
 - **Source:** https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/attend/venue-travel/ | checked: 2026-12-31 | note: FGC lines at Europa | Fira include the R5.
 
 ### 09:30–11:00 — Train and rack railway to Montserrat
@@ -1266,9 +1337,10 @@ open_questions:
 - **Directions:** Go to Plaça d'Espanya, then take the FGC R5 towards Manresa and change at Monistrol de Montserrat. Trains run hourly; check the exact time that week.
 - **Booking status:** selected
 - **Booking required:** yes
-- **Cost:** 28.80 EUR
-- **Notes:** Return ticket at the 2026 fare. The cable car is the other way up.
+- **Cost:** 29.95 EUR
+- **Notes:** Return ticket at the 2026 fare. The cable car is the other way up. Get off at Monistrol de Montserrat for the rack railway; Aeri de Montserrat, one stop earlier, is for the cable car. Sit on the left going up for the view (two of three sources agree). The rack railway runs twice an hour in low season, with the last one down at about 18:15.
 - **Source:** https://vacatis.com/montserrat-tickets | checked: 2026-12-31 | note: Fares and route; 2026 details.
+- **Source:** https://turistren.cat/en/trains/monts | checked: 2027-01-01 | note: Official 2027 combined fare EUR 29.95 (4 zones) and rack railway frequency.
 
 ### 11:00–11:40 — Monastery squares and the market stalls
 - **ID:** montserrat-visit
@@ -1279,7 +1351,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** In rain or thick cloud, stay round the squares and take an earlier train down.
-- **Notes:** The basilica is extra: EUR 9, or EUR 12 with the Black Madonna. Book a slot online. The squares, paths, and viewpoints are free.
+- **Notes:** The squares, paths, and viewpoints are free. The inside of the basilica is a paid visit and is not in this plan.
 - **Source:** https://vacatis.com/montserrat-tickets | checked: 2026-12-31 | note: Ticket prices and hours; 2026 details.
 - **Source:** https://www.montserratvisita.com/en/where-to-buy | checked: 2026-12-31 | note: Daily market with honey, curds, cheese, and fig loaf.
 
@@ -1300,7 +1372,7 @@ open_questions:
 - **ID:** montserrat-picnic-lunch
 - **Place:** Mirador dels Apòstols terrace → market stalls
 - **Image query:** Montserrat mató honey market stall
-- **Directions:** Eat your packed lunch at the Mirador dels Apòstols, the viewpoint building at the edge of the monastery area. Add a pot of mató with honey from the stalls. If you booked the basilica, go in first for the boys' choir at 13:00; it lasts about 15 minutes.
+- **Directions:** Eat your packed lunch at the Mirador dels Apòstols, the viewpoint building at the edge of the monastery area. Add a pot of mató with honey from the stalls.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** TBD
@@ -1381,7 +1453,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If the market is closed for the Fallas cleanup, buy picnic food at any supermarket in the old town.
-- **Notes:** Entry is free. Open Monday to Saturday, 07:30–15:00. Closed on Sundays and public holidays. Food you buy is paid from the food budget.
+- **Notes:** Entry is free. Open Monday to Saturday, 07:30–15:00. Closed on Sundays and public holidays. Food you buy is paid from the food budget. Valencia basics: paella is a lunch dish here, never dinner, and rice is often priced per person with a two-person minimum, so ask first. An EMT bus single is EUR 2; your plan uses only about four bus rides each, so singles are fine. A 10-ride Bonobús was EUR 5.10 in early 2026 and would be cheaper if two people can share one, which is not confirmed.
 - **Source:** https://www.valencia.es/es/-/infociudad-mercado-central | checked: 2026-12-31 | note: City council page. Monday to Saturday 07:30–15:00.
 
 ### 13:00–14:00 — Lunch at Central Bar in the market
@@ -1405,7 +1477,7 @@ open_questions:
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
-- **Notes:** Do not pay to enter La Lonja today. It is free tomorrow, Sunday. All the squares are free. Paid entry to the cathedral is not in this plan.
+- **Notes:** Do not pay to enter La Lonja today. It is free tomorrow, Sunday. All the squares are free. Paid entry to the cathedral is not in this plan. In Plaza de la Virgen look for the giant Virgin made of flowers from the Fallas offering. In 2026 it was taken down from Monday 23 March, so it is likely but not certain to be there.
 - **Source:** https://www.visitvalencia.com/que-hacer-valencia/cultura-valenciana/monumentos-en-valencia/lonja-seda | checked: 2026-12-31 | note: La Lonja costs EUR 2 on Saturdays and is free on Sundays and holidays.
 
 ### 15:00–16:00 — Check in and rest
@@ -1418,7 +1490,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 
-### 16:00–17:15 — El Carmen, Torres de Serranos and the Turia gardens
+### 16:00–16:40 — El Carmen, Torres de Serranos and the Turia gardens
 - **ID:** valencia-turia-gardens
 - **Place:** Barrio del Carmen → Torres de Serranos (outside) → Jardín del Turia
 - **Address:** Plaza de los Fueros, s/n, 46003 Valencia
@@ -1431,7 +1503,20 @@ open_questions:
 - **Notes:** The tower climb costs EUR 2 on Saturdays. It is free tomorrow, so climb it then.
 - **Source:** https://www.valencia.es/es/-/infociudad-torres-de-serranos | checked: 2026-12-31 | note: City council page. Entry EUR 2; free on Sundays and holidays.
 
-### 17:15–19:00 — Jardines del Real (Viveros)
+### 16:40–17:20 — Museo de Bellas Artes
+- **ID:** valencia-bellas-artes
+- **Place:** Museo de Bellas Artes de València
+- **Address:** Calle de San Pío V 9, 46010 València
+- **Image query:** Museo de Bellas Artes Valencia
+- **Directions:** The museum stands on the north bank of the Turia gardens beside the Viveros gardens. See the Gothic altarpieces and the Sorolla rooms, then walk next door into Viveros.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If it is closed, go straight into the Viveros gardens.
+- **Notes:** Listed as free, Tuesday to Sunday 10:00–20:00, in an older regional guide; current hours were not confirmed on the official page.
+- **Source:** https://turisme.dival.es/wp-content/uploads/2021/09/museos-monumentos-es-2020.pdf | checked: 2027-01-01 | note: Regional museums guide: free entry and hours; older document.
+
+### 17:20–19:00 — Jardines del Real (Viveros)
 - **ID:** valencia-viveros
 - **Place:** Jardines del Real (Jardines de Viveros)
 - **Address:** Calle San Pío V, s/n, 46010 Valencia
@@ -1451,7 +1536,7 @@ open_questions:
 - **Timezone:** Europe/Madrid
 - **Summary:** Sunday free entry at La Lonja and the Torres de Serranos, then a long walk down the Turia gardens to the City of Arts and Sciences. See the buildings from outside, take a bus to the sea for a short walk, and end with horchata. It is Palm Sunday, so Holy Week processions run in the maritime district.
 
-### 10:00–10:45 — La Lonja de la Seda
+### 10:00–10:30 — La Lonja de la Seda
 - **ID:** valencia-lonja
 - **Place:** La Lonja de la Seda
 - **Address:** Calle de la Lonja, 2, 46001 Valencia
@@ -1464,7 +1549,7 @@ open_questions:
 - **Notes:** Free on Sundays and public holidays. Sunday hours are 10:00–14:00. Entry costs EUR 2 on other days. Palm Sunday opening is not confirmed.
 - **Source:** https://www.visitvalencia.com/que-hacer-valencia/cultura-valenciana/monumentos-en-valencia/lonja-seda | checked: 2026-12-31 | note: Address, Sunday hours 10:00–14:00, free on Sundays and holidays.
 
-### 11:00–11:45 — Climb the Torres de Serranos
+### 10:40–11:15 — Climb the Torres de Serranos
 - **ID:** valencia-torres-serranos
 - **Place:** Torres de Serranos
 - **Address:** Plaza de los Fueros, s/n, 46003 Valencia
@@ -1477,7 +1562,7 @@ open_questions:
 - **Notes:** Free on Sundays and public holidays. The city lists Sunday hours as 10:00–14:00; another city page says 10:00–15:00. Go before 13:00 to be safe. The stairs are steep and open to the air.
 - **Source:** https://www.valencia.es/es/-/infociudad-torres-de-serranos | checked: 2026-12-31 | note: City council page. Sundays and holidays 10:00–14:00, free entry.
 
-### 11:45–13:15 — Walk the Turia gardens to the City of Arts
+### 11:15–12:40 — Walk the Turia gardens to the City of Arts
 - **ID:** valencia-turia-walk
 - **Place:** Jardín del Turia: Torres de Serranos → City of Arts and Sciences
 - **Image query:** Jardín del Turia Valencia riverbed park path
@@ -1489,7 +1574,20 @@ open_questions:
 - **Notes:** This is a long walk of several kilometres. The exact distance was not measured, so allow up to 90 minutes. There are drinking fountains and benches on the way.
 - **Source:** https://www.visitvalencia.com/planifica-tu-viaje-a-valencia/como-moverse/autobuses | checked: 2026-12-31 | note: EMT lines 13, 19, 23, 24, 25, 35, 40, 94 and 95 reach the City of Arts. Single ticket EUR 2, no transfers.
 
-### 13:15–14:00 — Picnic lunch in the gardens
+### 12:40–13:40 — Fallas Museum, free on Sunday
+- **ID:** valencia-museo-fallero
+- **Place:** Museo Fallero
+- **Address:** Plaza Monteolivete 4, 46006 València
+- **Image query:** Museo Fallero Valencia ninots
+- **Directions:** The museum is at Plaza Monteolivete, just before the City of Arts at the end of the Turia walk. It keeps the one figure saved from the fire each year since 1934, so you see what the festival you just missed looks like.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If you arrive after 13:00, skip it and go on to the picnic.
+- **Notes:** Free on Sundays 10:00–14:00, with last entry at 13:00; closed Mondays. Palm Sunday opening is not confirmed.
+- **Source:** https://www.valencia.es/cas/cultura/museos-y-monumentos/-/content/museo-fallero | checked: 2027-01-01 | note: City page: hours and free Sundays.
+
+### 13:45–14:20 — Picnic lunch in the gardens
 - **ID:** valencia-picnic
 - **Place:** Jardín del Turia, beside the City of Arts and Sciences
 - **Image query:** Turia gardens lawn City of Arts and Sciences
@@ -1500,7 +1598,7 @@ open_questions:
 - **Fallback:** If you did not buy food on Saturday, look for a bakery or supermarket near the gardens. Many shops close on Sundays.
 - **Notes:** The Central Market is closed on Sundays. No cheap restaurant on this route could be confirmed as open on Palm Sunday. Paid from the food budget.
 
-### 14:00–15:30 — City of Arts and Sciences from outside
+### 14:20–15:30 — City of Arts and Sciences from outside
 - **ID:** valencia-arts-beach
 - **Place:** City of Arts and Sciences: Palau de les Arts → Hemisfèric → Museu de les Ciències → Àgora
 - **Image query:** City of Arts and Sciences Valencia exterior pools
@@ -1561,7 +1659,7 @@ open_questions:
 - **Notes:** Horchata is a cold drink made from tiger nuts. It has no milk. Opening hours and prices are not confirmed, and some horchata shops keep short hours until spring. Paid from the food budget.
 - **Source:** https://www.timeout.com/es/valencia/bares-y-pubs/horchateria-santa-catalina | checked: 2026-12-31 | note: Address only. Hours and prices not confirmed.
 
-## 2027-03-22 — Ruzafa, Parque Central and a slow day
+## 2027-03-22 — Ruzafa, Parque Central and sunset at the Albufera
 - **ID:** day-14
 - **City:** Valencia
 - **Timezone:** Europe/Madrid
@@ -1577,8 +1675,9 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If the market is closed for building works, buy snacks at a supermarket in Ruzafa.
-- **Notes:** Free to enter. The city council lists reduced hours during building works that began in June 2026: Monday to Friday 07:30–14:00. Normal hours are Monday to Saturday 07:30–15:00. Check which applies in March 2027. Food you buy is paid from the food budget.
+- **Notes:** Free to enter. The city council lists reduced hours during building works that began in June 2026: Monday to Friday 07:30–14:00. Normal hours are Monday to Saturday 07:30–15:00. Check which applies in March 2027. Food you buy is paid from the food budget. The local mid-morning custom is esmorzaret (09:00–12:00): a big sandwich with peanuts, olives, a drink and a cremaet coffee for about EUR 6–8. It is a full meal, so have either this or the set lunch, not both.
 - **Source:** https://www.valencia.es/es/-/infociudad-mercado-municipal-russafa | checked: 2026-12-31 | note: City council page. Reduced hours from 22 June 2026 while works last.
+- **Source:** https://visitvalencia.com/en/what-to-do-valencia/gastronomy/what-to-eat/esmorzaret | checked: 2027-01-01 | note: Official tourism page on esmorzaret; the price is from a news article.
 
 ### 11:00–12:45 — Parque Central
 - **ID:** valencia-parque-central
@@ -1619,34 +1718,23 @@ open_questions:
 - **Cost:** 0 EUR
 - **Notes:** The friend flies home tomorrow. Split any shared items and settle shared costs now.
 
-### 16:45–18:45 — Torres de Quart and the upper Turia gardens
-- **ID:** valencia-quart-turia
-- **Place:** Torres de Quart (outside) → Jardín del Turia, upstream section
-- **Image query:** Torres de Quart Valencia
-- **Directions:** Walk west from the hostel to the Torres de Quart gate and see it from outside. Continue north to the riverbed and go down into the gardens. Walk west (upstream) under the trees for as long as you like, then turn back the same way.
+### 16:45–20:30 — Albufera lake at sunset
+- **ID:** valencia-albufera-sunset
+- **Place:** Albufera Natural Park (El Palmar / lake jetty)
+- **Image query:** Albufera Valencia sunset lake
+- **Directions:** Take EMT bus 25 from the centre towards El Palmar and ask the driver for the stop for the lake jetty (embarcadero). Walk to the water and watch the sun set over the lake and the rice fields. Check the time of the last bus back as soon as you arrive, and be at the stop early.
 - **Booking status:** proposed
 - **Booking required:** no
-- **Cost:** 0 EUR
-- **Fallback:** If you have energy and want more green, swap this step for a trip to the Albufera lake. EMT bus 25 goes to El Palmar for EUR 2 each way. See the notes first.
-- **Notes:** The gardens are free and always open. Albufera option: the city says bus 25 runs every 25 to 30 minutes. A listing gives Porta de la Mar as the city terminus. The journey time and the last bus back are not confirmed, so check the EMT app before you go and do not risk a late return.
-- **Source:** https://www.visitvalencia.com/planifica-tu-viaje-a-valencia/como-moverse/autobuses | checked: 2026-12-31 | note: Line 25 reaches El Palmar by the Albufera boat landing. Single ticket EUR 2.
-- **Source:** https://www.valencia.es/es/-/refuerzo-emt-pobles-del-sud-val%C3%A8ncia | checked: 2026-12-31 | note: Line 25 frequency of 25 to 30 minutes, kept all year.
-
-### 19:00–20:00 — Last evening walk in the old town
-- **ID:** valencia-last-evening
-- **Place:** Plaza del Ayuntamiento → Plaza de la Reina → Plaza de la Virgen
-- **Image query:** Plaza de la Virgen Valencia night
-- **Directions:** Walk the three main squares once more as the lights come on. Eat something light near the hostel and sleep early.
-- **Booking status:** proposed
-- **Booking required:** no
-- **Cost:** 0 EUR
-- **Notes:** Dinner is paid from the food budget. Set an alarm for tomorrow's transfer.
+- **Cost:** 4 EUR
+- **Fallback:** If the weather is poor or the bus times do not work, stay in the city: Torres de Quart from outside and the upper Turia gardens, then a last walk through the old town.
+- **Notes:** The lake view is free; boat rides are paid and not planned. Bus EUR 2 each way, about every 25–30 minutes. The boarding stop in the centre, the journey time and the last bus back are not confirmed. Sunset is roughly 19:15, an estimate.
+- **Source:** https://www.valencia.es/es/-/refuerzo-emt-pobles-del-sud-val%C3%A8ncia | checked: 2027-01-01 | note: City notice on EMT line 25 frequency to the southern villages.
 
 ## 2027-03-23 — Valencia to Seville and Holy Tuesday
 - **ID:** day-15
 - **City:** Seville
 - **Timezone:** Europe/Madrid
-- **Summary:** Short flight, then Las Setas and a tapas lunch next to the hostel. Plaza de España and María Luisa Park in the afternoon, then Holy Tuesday processions watched for free from the street. Two optional paid extras: the gardens of Palacio de las Dueñas and the Las Setas rooftop.
+- **Summary:** Short flight, then Las Setas and a tapas lunch next to the hostel. Plaza de España and María Luisa Park in the afternoon, then Holy Tuesday processions watched for free from the street.
 
 ### 10:25–11:40 — Fly to Seville
 - **ID:** valencia-sevilla-flight
@@ -1657,8 +1745,10 @@ open_questions:
 - **Booking required:** yes
 - **Cost:** 4959 INR
 - **Fallback:** Ryanair also listed a 19:40 flight.
-- **Notes:** Bag fees may apply.
+- **Notes:** Getting to the airport: metro line 3 or 5 from the centre (Xàtiva or Colón), about 20 minutes, EUR 4.80 single plus EUR 1.10 for the card, with trains from about 04:00 on weekdays; a city-zone ticket is not valid for the airport, so buy the airport fare. Aim to be at the airport by 08:15. Ryanair with a non-EU passport: verify your passport and visa in the Ryanair app when you check in; if the app cannot verify them, go to the Ryanair visa check desk before security, at least 40 minutes before departure, or boarding can be refused. Check in online (it closes 2 hours before departure); checking in at the airport costs EUR 30. The free bag is 40x30x20 cm only. A bigger cabin bag needs Priority, about EUR 12.50–36 when booked in advance, against EUR 46–75 if charged at the gate. The visa-check rules were read from search snippets of Ryanair help pages, so reread them when booking.
 - **Source:** https://www.google.com/travel/flights | checked: 2026-12-31 | note: Live fare and times.
+- **Source:** https://www.ryanair.com/content/ryanair/ie/en/useful-info/help-centre/fees.tab-content.html | checked: 2027-01-01 | note: Official Ryanair fee table: airport check-in, Priority and gate bag fees.
+- **Source:** https://www.visitvalencia.com/en/plan-your-trip-to-valencia/getting-around/metro-in-valencia | checked: 2027-01-01 | note: Metro lines 3 and 5 to the airport, fare and first trains; fare year not stated.
 
 ### 12:15–13:15 — Airport bus and walk to the hostel
 - **ID:** sevilla-arrival
@@ -1673,9 +1763,10 @@ open_questions:
 - **Booking required:** no
 - **Cost:** TBD
 - **Fallback:** Get off at Santa Justa station instead and walk west to Las Setas. A taxi from the airport had a fixed Holy Week day fare of EUR 27.84 in the 2023 city leaflet, and it may not be able to reach the door.
-- **Notes:** This walk stays on the east side of the old town, so it does not cross the official procession route (Campana, Calle Sierpes, Plaza de San Francisco, Avenida de la Constitución, cathedral). The EA single ticket was EUR 4 in the 2023 city leaflet; a later listing shows EUR 6, so the 2027 price is not confirmed. In the 2023 timetable buses left the airport every 12 to 15 minutes at midday. Hostel check-in time is not confirmed. Listings give the hostel address as Calle Compañía 1; check it on the booking.
+- **Notes:** This walk stays on the east side of the old town, so it does not cross the official procession route (Campana, Calle Sierpes, Plaza de San Francisco, Avenida de la Constitución, cathedral). Budget EUR 6 for the EA single ticket: two December 2026 guides give EUR 6 (the 2023 city leaflet said EUR 4). Pay the driver in cash or by contactless card; buses run every 12–15 minutes. In the 2023 timetable buses left the airport every 12 to 15 minutes at midday. Hostel check-in time is not confirmed. Listings give the hostel address as Calle Compañía 1; check it on the booking.
 - **Source:** https://visitasevilla.es/wp-content/uploads/2023/05/Transporte-Aeropuerto-de-Sevilla-ENG_compressed-1.pdf | checked: 2026-12-31 | note: City tourist office leaflet, 2023: EA stops, timetable, EUR 4 single, taxi fares.
 - **Source:** https://elespanol.com/sevilla/semana-santa/20250410/moverse-sevilla-transporte-publico-semana-santa-funcionaran-tussam-metro-renfe/1003743706778_0.html | checked: 2026-12-31 | note: Holy Week 2025 transport: EA cut short at Puerta de Jerez when Paseo Colón is closed, mainly Good Friday.
+- **Source:** https://sevillasecreta.co/en/tussam-prices-sevilla-discounts-2026/ | checked: 2027-01-01 | note: EA airport bus EUR 6 single; local news site.
 
 ### 13:15–13:45 — Las Setas and the Encarnación market
 - **ID:** seville-las-setas
@@ -1689,7 +1780,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If the market is already shutting, come back on Wednesday before 09:15, on the way to the Alcázar.
-- **Notes:** The square and the market are free. The rooftop walkway is a paid visit; see the optional step this evening. Market stalls are listed as open Monday to Saturday 08:00–15:00; Holy Week hours are not confirmed.
+- **Notes:** The square and the market are free. The rooftop walkway is a paid visit and is not in this plan. Market stalls are listed as open Monday to Saturday 08:00–15:00; Holy Week hours are not confirmed.
 - **Source:** https://setasdesevilla.com/en/experiencia-general | checked: 2026-12-31 | note: Official site: standard ticket from EUR 16, open daily from 09:30.
 - **Source:** https://tic.visitasevilla.es/vsev/Web_php/imatges/guias/14286624d4c66ef92a926567841.pdf | checked: 2026-12-31 | note: City markets guide (2022): Encarnación market Monday–Saturday 08:00–15:00.
 
@@ -1703,26 +1794,25 @@ open_questions:
 - **Booking required:** no
 - **Cost:** TBD
 - **Fallback:** If the wait is long, eat at the food stalls in the Encarnación market or at any bar on Plaza del Cristo de Burgos.
-- **Notes:** Known for large tapas at local prices; the solomillo al whisky is the usual order. Listed as open daily from 12:30. Prices and Holy Week hours are not confirmed. Paid from the food budget.
+- **Notes:** Known for large tapas at local prices; the solomillo al whisky is the usual order. Listed as open daily from 12:30. Prices and Holy Week hours are not confirmed. Paid from the food budget. How tapas work in Seville: order a drink first, then one or two tapas per round; say "tapa", not "ración", which is a full plate; pay the tab at the end. Traditional bars charge about EUR 2–4 a tapa, and bars beside the cathedral can charge double.
 - **Source:** https://travel.sygic.com/en/poi/taberna-coloniales-san-pedro-poi:3804 | checked: 2026-12-31 | note: Address and hours 12:30–00:15; listing, not the bar's own site.
+- **Source:** https://devourtours.com/blog/how-to-order-tapas-in-seville | checked: 2027-01-01 | note: How to order tapas in Seville.
 
-### 14:45–15:40 — Optional: Palacio de las Dueñas and its gardens
-- **ID:** seville-palacio-duenas
-- **Place:** Palacio de las Dueñas
-- **Address:** Calle Dueñas 5, Sevilla
-- **Image query:** Palacio de las Dueñas Seville garden courtyard
+### 14:45–15:40 — Holy Tuesday: San Esteban on Calle Águilas
+- **ID:** seville-san-esteban
+- **Place:** Plaza de Pilatos → Calle Águilas
+- **Image query:** Semana Santa Sevilla San Esteban procession
 - **Directions:**
-  1. From Plaza del Cristo de Burgos walk north to Calle Dueñas, about 5 minutes.
-  2. Buy the ticket at the door or online. Bring your student card if you have one.
-  3. Spend most of the time outside in the gardens and courtyards. Then see the ground-floor rooms.
-  4. Leave by 15:40 and walk south to Plaza de España by Avenida Menéndez Pelayo, about 35 minutes.
+  1. From Plaza del Cristo de Burgos walk east to Plaza de Pilatos, about 5 minutes.
+  2. Stand on Calle Águilas. Do not push towards the church door.
+  3. Move on when the last float has passed, and walk south to Plaza de España by Avenida Menéndez Pelayo, about 35 minutes.
 - **Booking status:** proposed
 - **Booking required:** no
-- **Cost:** 13 EUR
-- **Fallback:** Skip it and watch a procession for free instead. In 2026 the San Esteban brotherhood left its church at 14:40 and passed Plaza de Pilatos and Calle Águilas, which is on the way south. Stand on Calle Águilas, do not push to the church door, and move on when the last float has passed.
-- **Notes:** Optional; not in the budget yet. General ticket EUR 13; EUR 10 for students under 25 with proof. Open 10:00–18:00 from October to March, last entry 45 minutes before closing. This is the best fit of the three palaces: it has the most garden, it is 5 minutes from the hostel, and it is on the east side away from the official procession route. The free slot is only on Mondays that are not holidays at 16:00 and 17:00, so it does not help on this trip. Holy Week hours for 23–24 March 2027 are not confirmed; check the official site. Alternatives, not planned: Casa de Pilatos, Plaza de Pilatos 1, EUR 12 for the ground floor and gardens, Tuesday to Sunday 09:00–18:00; its free Monday afternoon is only for EU citizens and residents, so not for an Indian passport, and on Holy Tuesday a procession passes its door. Hospital de los Venerables, Plaza de los Venerables 8, was closed in the June 2025 city guide while it is turned into the cathedral museum; one listing gives from EUR 12; its 2027 status is not confirmed and it has a courtyard, not a garden.
-- **Source:** https://visitasevilla.es/wp-content/uploads/2025/06/Monumentos-ES-27062025.pdf | checked: 2026-12-31 | note: City tourist office monuments guide, June 2025: prices, hours and free slots for Dueñas and Casa de Pilatos; Venerables closed temporarily.
+- **Cost:** 0 EUR
+- **Fallback:** If the times have changed, walk straight to Plaza de España and spend longer in María Luisa Park.
+- **Notes:** Free to watch from the street. In 2026 the San Esteban brotherhood left its church at 14:40 and passed Plaza de Pilatos and Calle Águilas. The 2027 timetable is not published; check the official programme that week. Holy Week basics: rain cancels processions (38 of 61 were suspended in 2024), so keep the park and gardens as the backup. The city's "Sevilla" app showed live procession positions in 2026. Stay silent when someone sings a saeta from a balcony. Pickpockets work the crowds: keep your phone in a front pocket and never on a bar counter, and refuse flowers or rosemary pushed into your hand.
 - **Source:** https://planomato.com/es/sevilla/p/procesion-hermandad-san-esteban-sevilla-2026 | checked: 2026-12-31 | note: San Esteban 2026 exit 14:40 and first streets; event listing.
+- **Source:** https://www.seville-traveller.com/easter-in-seville/ | checked: 2027-01-01 | note: Holy Week practicalities and closures.
 
 ### 16:15–17:15 — Plaza de España
 - **ID:** sevilla-plaza-espana
@@ -1738,7 +1828,7 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If it rains, stay under the arcade. If the park is closed for wind or rain, the square can close too.
-- **Notes:** Free. Open 08:00–22:00 from November to March. Rowing boats on the canal are an optional extra; the price is not confirmed (one travel blog says about USD 5 for 35 minutes plus a deposit). Holy Week changes are not confirmed.
+- **Notes:** Free. Open 08:00–22:00 from November to March. Rowing boats on the canal are an optional extra; the price is not confirmed (one travel blog says about USD 5 for 35 minutes plus a deposit). Holy Week changes are not confirmed. One 2026 guide says a EUR 4 visitor charge now applies here, while others still call it a proposal. Not confirmed; check the week before. If it is charged, stay in María Luisa Park, which is free.
 - **Source:** https://visitasevilla.es/wp-content/uploads/2025/06/Monumentos-ES-27062025.pdf | checked: 2026-12-31 | note: City tourist office monuments guide, June 2025: Plaza de España free, winter hours 08:00–22:00.
 
 ### 17:15–18:05 — María Luisa Park
@@ -1776,23 +1866,6 @@ open_questions:
 - **Source:** https://sevillasecreta.co/guia-martes-santo-sevilla-procesiones-momentos-magicos-itinerarios-hermandades/ | checked: 2026-12-31 | note: Holy Tuesday 2026 times for all eight brotherhoods; local guide, not the official programme.
 - **Source:** https://spainroutes.com/en/seville-holy-week-2027/ | checked: 2026-12-31 | note: Holy Week 21–28 March 2027; travel guide.
 
-### 20:15–21:00 — Optional: Las Setas rooftop walkway
-- **ID:** seville-las-setas-rooftop
-- **Place:** Las Setas (Metropol Parasol) rooftop walkway
-- **Address:** Plaza de la Encarnación, 41003 Sevilla
-- **Image query:** Las Setas Seville rooftop walkway night view
-- **Directions:**
-  1. The ticket desk and lift are below the square. The south entrance is on the Calle Imagen side.
-  2. Take the lift up and walk the full loop of the walkway. Look south for the cathedral and the Giralda, lit at night.
-  3. Come down by 21:00 and walk to Plaza de la Alfalfa for the night procession.
-- **Booking status:** proposed
-- **Booking required:** no
-- **Cost:** 16 EUR
-- **Fallback:** Skip it. The free view from the upper gallery of Plaza de España and the ground-level photos of Las Setas are already in the day.
-- **Notes:** Optional; not in the budget yet. Standard ticket from EUR 16; the EUR 13 reduced ticket for students is listed for EU students only. The ticket includes the light show on the canopy, which starts at sunset. Sunset is the best time, at roughly 19:30 in late March; to catch it, skip Los Estudiantes or leave it early. Winter hours on the official site are 09:30–00:00 with last entry 30 minutes before closing. Holy Week hours are not confirmed. Processions pass around the square on these evenings, so the entrance may be hard to reach for a few minutes.
-- **Source:** https://setasdesevilla.com/en/planifica-tu-visita | checked: 2026-12-31 | note: Official site: from EUR 16, opens 09:30, winter closing 00:00, entrances.
-- **Source:** https://visitasevilla.es/wp-content/uploads/2025/06/Monumentos-ES-27062025.pdf | checked: 2026-12-31 | note: City guide, June 2025: general EUR 16, reduced EUR 13 for EU students aged 18–25.
-
 ### 21:30–23:15 — Holy Tuesday night: a procession going home near the hostel
 - **ID:** seville-holy-tuesday-night
 - **Place:** Plaza de la Alfalfa → Calle Águilas
@@ -1808,39 +1881,62 @@ open_questions:
 - **Notes:** In 2026 San Esteban went home by Cuesta del Rosario and the Águilas area and was back in its church at 23:15; El Cerro also returned by Cuesta del Rosario and Alfalfa. In 2026 La Candelaria came back through the Jardines de Murillo at about 23:30, which is a longer walk. All times are from 2026; check the 2027 programme. Narrow streets fill up and you may not be able to move for 30 minutes, so carry water. Metro ran until 02:00 in Holy Week 2025.
 - **Source:** https://sevillasecreta.co/guia-martes-santo-sevilla-procesiones-momentos-magicos-itinerarios-hermandades/ | checked: 2026-12-31 | note: 2026 return streets and times for San Esteban, El Cerro and La Candelaria.
 
-## 2027-03-24 — Alcázar, Santa Cruz, Triana and Holy Wednesday
+## 2027-03-24 — Cathedral quarter, Santa Cruz, Triana and Holy Wednesday
 - **ID:** day-16
 - **City:** Seville
 - **Timezone:** Europe/Madrid
-- **Summary:** The Alcázar and its gardens first, the cathedral as an optional paid visit, tapas and the Santa Cruz lanes. Then the river, Triana and its tile shops, and a Holy Wednesday procession that starts 3 minutes from the hostel.
+- **Summary:** The cathedral and Alcázar from outside, the free Archivo de Indias and the Murillo Gardens, then tapas and the Santa Cruz lanes. Then the river, Triana and its tile shops, and a Holy Wednesday procession that starts 3 minutes from the hostel.
 
-### 09:30–12:30 — Real Alcázar
-- **ID:** sevilla-alcazar
-- **Place:** Real Alcázar of Seville
-- **Image query:** Real Alcázar Seville
-- **Directions:** Book the first slot and bring ID. Leave the hostel by 09:00; it is about 15 minutes on foot. See the palace rooms first, then spend the last hour in the gardens, which are part of the same ticket.
+### 09:00–09:30 — Holy Week floats on show in the churches
+- **ID:** seville-pasos-churches
+- **Place:** Iglesia de San Pedro → Capilla de San Andrés
+- **Image query:** Semana Santa Sevilla paso inside church
+- **Directions:** On the morning of each procession day, the brotherhood opens its church so people can see the floats dressed with flowers and candles. San Pedro is 3 minutes from the hostel; tonight's Cristo de Burgos leaves from it. Then look into the chapel at San Andrés nearby. Go in quietly, do not use flash, and keep moving with the line.
 - **Booking status:** proposed
-- **Booking required:** yes
-- **Cost:** TBD
-- **Fallback:** Walk the Santa Cruz lanes if it is sold out.
-- **Notes:** Hours may change for Holy Week; check the official site.
-- **Source:** https://www.taquilla.com/entradas/real-alcazar-de-sevilla | checked: 2026-12-31 | note: Usual October–March hours 09:30–17:00; ticket reseller.
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If a church is closed, carry on to the cathedral quarter.
+- **Notes:** Free. Church opening hours for Holy Week 2027 are not confirmed. Holy Week sweets to try this morning: torrijas at Confitería La Campana at the top of Calle Sierpes, sold only in Lent and Holy Week; go before the street is fenced for the processions. Prices are not confirmed.
+- **Source:** https://www.barcelo.com/guia-turismo/es/espana/sevilla/que-ver/semana-santa-sevilla/ | checked: 2027-01-01 | note: Morning visits to see the floats in the churches; travel guide.
 
-### 12:40–13:55 — Optional: Seville Cathedral and the Giralda
-- **ID:** seville-cathedral-visit
-- **Place:** Seville Cathedral and Giralda tower
-- **Address:** Avenida de la Constitución, 41004 Sevilla
-- **Image query:** Seville Cathedral Giralda
+### 09:45–11:00 — Cathedral, Giralda and Alcázar walls from outside
+- **ID:** seville-monuments-outside
+- **Place:** Plaza Virgen de los Reyes → Calle Alemanes → Plaza del Triunfo → Alcázar walls
+- **Image query:** Seville Giralda Plaza Virgen de los Reyes
 - **Directions:**
-  1. The cathedral is across Plaza del Triunfo from the Alcázar exit, 2 minutes on foot.
-  2. With an online ticket, go in by the Puerta del Lagarto. The ticket office is at the Puerta del Príncipe.
-  3. The visit starts with the Giralda tower. It is a ramp, not stairs, to the top.
+  1. Leave the hostel by 09:15; it is about 15 minutes on foot to the cathedral.
+  2. Start in Plaza Virgen de los Reyes for the best view of the Giralda tower.
+  3. Walk along Calle Alemanes past the Puerta del Perdón, then round the cathedral to Plaza del Triunfo.
+  4. From Plaza del Triunfo see the Lion Gate and the outer walls of the Alcázar. Do not buy tickets; this plan keeps to free places.
 - **Booking status:** proposed
-- **Booking required:** yes
-- **Cost:** 13 EUR
-- **Fallback:** Skip the inside. Walk round the outside for free: Plaza del Triunfo, Plaza Virgen de los Reyes for the Giralda, then along Calle Alemanes past the Puerta del Perdón.
-- **Notes:** Optional; not in the budget yet. EUR 13 online or EUR 14 at the ticket office; EUR 7 online for students up to 25 with proof. Normal hours are Monday to Saturday 10:45–18:00. The Holy Week timetable is not confirmed: the official page says hours can change without notice for worship, and the processions go through the cathedral every afternoon. Check the official site the week before and only buy a ticket for a time it shows as open.
-- **Source:** https://www.catedraldesevilla.es/en/cultural-visit/schedules-and-rates/ | checked: 2026-12-31 | note: Official 2026 rates and hours; no Holy Week 2027 timetable yet.
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If the squares are fenced for the processions, go straight to the Santa Cruz lanes.
+- **Notes:** All outdoors and free. The inside of the cathedral and the Alcázar are paid visits and are left out at the traveller's request. Processions pass through the cathedral in the afternoons, so mornings are the quiet time here.
+
+### 11:00–12:00 — Archivo de Indias
+- **ID:** seville-archivo-indias
+- **Place:** Archivo General de Indias
+- **Address:** Avenida de la Constitución, Sevilla
+- **Image query:** Archivo General de Indias Seville
+- **Directions:** The building stands between the cathedral and the Alcázar. Go in by the main door, see the grand staircase and the upper gallery with the exhibition, and come back out to Plaza del Triunfo.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If it is closed for Holy Week, see the building from outside and start the Santa Cruz walk early.
+- **Notes:** General entry is listed as free with no booking for individuals; guided tours are paid and not needed. Opening hours differ between listings (from 09:00 or 09:30 until about 16:00 or 16:45), and Holy Week hours are not confirmed. Check the Ministry of Culture page that week.
+- **Source:** https://www.hoteles.net/sevilla/archivo-indias-sevilla.html | checked: 2027-01-01 | note: Free general entry, no booking for individuals, hours; third-party listing, not the official site.
+
+### 12:00–13:45 — Murillo Gardens and the Alcázar wall walk
+- **ID:** seville-murillo-morning
+- **Place:** Callejón del Agua → Jardines de Murillo → Paseo de Catalina de Ribera
+- **Image query:** Jardines de Murillo Seville
+- **Directions:** From Plaza del Triunfo go through Patio de Banderas and follow Callejón del Agua along the Alcázar garden wall. It ends at the Jardines de Murillo. Walk the length of the gardens and the Paseo de Catalina de Ribera with its big fig trees and the Columbus monument, then find a bench in the shade.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** In rain, shelter in the arcades around Plaza de España instead, a 10-minute walk south.
+- **Notes:** Free public gardens beside the Alcázar wall. The lanes are covered in more detail in the afternoon Santa Cruz walk. Walking times are estimates.
 
 ### 14:00–14:45 — Tapas lunch at Bodega Santa Cruz Las Columnas
 - **ID:** seville-las-columnas-lunch
@@ -1874,7 +1970,7 @@ open_questions:
 - **Notes:** All of this is free. The lanes are short and twist a lot, so use an offline map; the exact turns between the squares are not checked. The lanes can be closed for a short time when a procession is near; wait or go round. Cathedral visits are often limited in Holy Week.
 - **Source:** https://www.timeout.com/es/sevilla/que-hacer/callejon-del-agua | checked: 2026-12-31 | note: Callejón del Agua runs about 140 m between Plaza de Alfaro and Calle Vida, beside the Alcázar wall.
 
-### 16:00–17:00 — The river walk to Triana
+### 16:00–16:40 — The river walk to the Arenal
 - **ID:** sevilla-triana
 - **Place:** Puerta de Jerez → Torre del Oro → Paseo de Cristóbal Colón → Puente de Isabel II (Triana Bridge) → Plaza del Altozano → Mercado de Triana
 - **Image query:** Triana Seville river
@@ -1888,10 +1984,22 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If a procession blocks the riverside road, cross by the Puente de San Telmo near the Torre del Oro and walk up Calle Betis instead.
-- **Notes:** The food stalls in the Triana market are listed as open Monday to Saturday 09:00–15:00, so most will be shut by now; some of the bars inside stay open later. Holy Week hours are not confirmed. In 2026 El Baratillo left its chapel in the Arenal, between the bullring and the river, at 17:10, so the streets there fill from about 16:30.
+- **Notes:** The food stalls in the Triana market are listed as open Monday to Saturday 09:00–15:00, so most will be shut by now; some of the bars inside stay open later. Holy Week hours are not confirmed. In 2026 El Baratillo left its chapel in the Arenal, between the bullring and the river, at 17:10, so the streets there fill from about 16:30. Stop on the city side at the Arenal, by the bullring, for the Baratillo procession, and cross to Triana afterwards. The Triana market stalls are listed as closing at about 15:00, so expect them shut.
 - **Source:** https://www.barcelo.com/guia-turismo/es/espana/sevilla/que-ver/el-mercado-de-triana/ | checked: 2026-12-31 | note: Market stall hours 09:00–15:00 and later bar hours; hotel travel guide, not official.
 
-### 17:00–18:00 — Triana tile and pottery shops
+### 16:45–17:45 — Holy Wednesday: El Baratillo leaves its chapel
+- **ID:** seville-baratillo
+- **Place:** Capilla del Baratillo, Calle Adriano (Arenal)
+- **Image query:** El Baratillo Semana Santa Sevilla Arenal
+- **Directions:** The chapel is on Calle Adriano beside the bullring. Stand on Calle Adriano or the Paseo de Colón side and let the procession come to you. Listen for a saeta, a flamenco prayer sung from a balcony to the float.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If the time has changed, go straight over the bridge to the Triana tile shops.
+- **Notes:** Free street viewing. In 2026 it left at 17:10; the 2027 time and route are not published.
+- **Source:** https://sevillasecreta.co/guia-miercoles-santo-sevilla-horario-pasos-hermandades-momentos-memorables-semana-santa/ | checked: 2027-01-01 | note: Holy Wednesday 2026 times; local guide.
+
+### 17:55–18:20 — Triana tile and pottery shops
 - **ID:** seville-triana-ceramics
 - **Place:** Calle San Jorge → Calle Antillano Campos → Calle Alfarería
 - **Image query:** Triana ceramics tile shop Seville
@@ -1907,7 +2015,7 @@ open_questions:
 - **Source:** https://www.frommers.com/destinations/seville/attractions/barrio-de-triana/ | checked: 2026-12-31 | note: Tile makers and their sales rooms are on Calle San Jorge and the streets next to it.
 - **Source:** https://inyourpocket.com/seville/ceramica-ruiz_163482v | checked: 2026-12-31 | note: Cerámica Ruiz, Calle San Jorge 27; single listing.
 
-### 18:00–18:50 — Calle Betis and back across the river
+### 18:20–19:00 — Calle Betis and back across the river
 - **ID:** seville-triana-return
 - **Place:** Calle Betis → Puente de Isabel II → Plaza del Cristo de Burgos
 - **Image query:** Calle Betis Triana riverside houses
@@ -1920,8 +2028,9 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If you are stuck west of the route, watch a procession where you are and cross later. Have tapas on that side instead.
-- **Notes:** The exact crossing points for 2027 are not confirmed; the city publishes them in its Holy Week mobility plan a few days before. In 2026 the first Wednesday brotherhood reached Campana at 16:43 and they kept coming until after 22:00, so the route is busy all evening. City buses that normally end at Plaza del Duque and Ponce de León stopped short of the centre in Holy Week 2025.
+- **Notes:** The exact crossing points for 2027 are not confirmed; the city publishes them in its Holy Week mobility plan a few days before. In 2026 the first Wednesday brotherhood reached Campana at 16:43 and they kept coming until after 22:00, so the route is busy all evening. City buses that normally end at Plaza del Duque and Ponce de León stopped short of the centre in Holy Week 2025. Crossing the official procession route in the evening is allowed only at set points. The 2025 city plan listed Alemanes–Constitución–García de Vinuesa, Plaza Virgen de los Reyes, Jovellanos–Sierpes–Sagasta and Rioja–Sierpes–Cerrajería as two-way crossings. You may not stop inside a crossing. The 2027 plan is not published yet.
 - **Source:** https://elespanol.com/sevilla/semana-santa/20250410/moverse-sevilla-transporte-publico-semana-santa-funcionaran-tussam-metro-renfe/1003743706778_0.html | checked: 2026-12-31 | note: Holy Week 2025 bus, tram and metro changes; metro until 02:00.
+- **Source:** https://femas.es/servicios/movilidad/instituto-del-taxi/tablon-de-anuncios/plan-de-movilidad-de-semana-santa-2025.pdf | checked: 2027-01-01 | note: Copy of the 2025 Holy Week mobility plan: crossing points on the official route.
 
 ### 19:00–23:00 — Holy Wednesday: Cristo de Burgos at San Pedro, then tapas at El Rinconcillo
 - **ID:** sevilla-holy-wednesday
@@ -1946,7 +2055,7 @@ open_questions:
 - **ID:** day-17
 - **City:** Lisbon
 - **Timezone:** Europe/Lisbon
-- **Summary:** A travel day by bus on Holy Thursday. Lisbon is one hour behind Seville. An easy evening at LX Factory, next to the hostel.
+- **Summary:** A travel day by bus on Holy Thursday. Lisbon is one hour behind Seville. In the evening: a sunset viewpoint, fado in Bairro Alto, and dinner by Cais do Sodré.
 
 ### Flexible — Morning bus to Lisbon
 - **ID:** sevilla-lisbon-bus
@@ -1957,46 +2066,57 @@ open_questions:
 - **Booking required:** yes
 - **Cost:** 3000 INR
 - **Fallback:** Ryanair listed a 21:45 flight for INR 5,650, which leaves the day free in Seville.
-- **Notes:** The cost is an allowance; March times are not checked.
+- **Notes:** The cost is an allowance; March times are not checked. FlixBus lists Plaza de Armas (platforms 6–7) for this route, with a first bus at 07:50, at least 6 h 40 on the road, a toilet on board, and a free 7 kg hand bag plus a 20 kg hold bag; some services use other stops, and Lisbon arrival is at Oriente or Sete Rios, so read the ticket. In 2025 cars were barred from the old town from 10:00 on Holy Thursday, so do not count on a taxi to the door. Many shops and supermarkets close on Holy Thursday. Carry your passport and visa on the bus.
 - **Source:** https://www.omio.com/buses/seville/lisbon | checked: 2026-12-31 | note: Sample fares for 1 January.
+- **Source:** https://www.flixbus.com/bus-routes/bus-seville-lisbon | checked: 2027-01-01 | note: FlixBus route page: station, first bus, duration and luggage.
 
-### 18:30–19:30 — LX Factory walk
-- **ID:** lisbon-lx-factory
-- **Place:** LX Factory → Ler Devagar bookshop
-- **Address:** Rua Rodrigues de Faria 103, 1300-501 Lisboa
-- **Image query:** LX Factory Lisbon
+### 18:30–19:20 — Check in and the Santa Catarina viewpoint
+- **ID:** lisbon-arrival-walk
+- **Place:** Lost Inn Lisbon → Praça Luís de Camões → Miradouro de Santa Catarina
+- **Address:** Beco dos Apóstolos 6, Lisboa
+- **Image query:** Miradouro de Santa Catarina Lisbon sunset
 - **Directions:**
-  1. The Lisbon bus station is on your ticket. Plan the trip to Alcântara from that station before you leave Seville.
-  2. Drop your bag at LX Hostel, which is inside the same site.
-  3. Walk the main lane from the gate to the far end and back. Look at the street art on the old factory walls.
-  4. Go into Ler Devagar, the bookshop in the old printing hall. Entry is free.
+  1. The Lisbon bus station is on your ticket. Plan the metro trip to Baixa-Chiado or Cais do Sodré from that station before you leave Seville.
+  2. Check in at Lost Inn Lisbon and leave your bag.
+  3. Walk up to Praça Luís de Camões, then west to the Miradouro de Santa Catarina, about 10 minutes. Watch the light go over the river and the bridge.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
 - **Fallback:** If the bus is late, skip the walk and go straight to dinner.
-- **Notes:** Keep it easy after the bus. Walking around is free. Listings disagree on the bookshop's hours; one gives 10:00–21:00 daily. Shops are listed as open until about 19:00 and bars and restaurants later. Holy Thursday is not a public holiday in Portugal, but Good Friday is.
-- **Source:** https://www.timeout.pt/lisboa/pt/compras/ler-devagar | checked: 2026-12-31 | note: Ler Devagar address and hours 10:00–21:00; other listings differ.
+- **Notes:** Keep it easy after the bus. The viewpoint is an open public terrace and free. Walking times and the route are from general knowledge, not checked against a map today. Holy Thursday is not a public holiday in Portugal, but Good Friday is. On the way, Manteigaria at Rua do Loreto 2 sells warm custard tarts for about EUR 1.30–1.80 each (price from blogs). Lisbon basics for all four days: buy a reusable Navegante card (EUR 0.50) at the first metro station and load it, because fares paid on board are much higher; current prices were not confirmed, so check the machine. Say "obrigado", not "gracias". To street sellers say "não, obrigado" and keep walking. Skip Pink Street near Cais do Sodré, which is overpriced. Avoid restaurants where staff call you in from the street, mainly around Rua Augusta. Bread, olives and cheese put on the table cost EUR 2–3 if you eat them; send them back if you do not want them, and check the bill. Carry some cash, since small local places can be cash-only. Skip sardines in March; they are frozen outside summer.
+- **Source:** https://www.hostelworld.com/hostels/p/73197/lost-inn-lisbon-hostel/ | checked: 2027-01-01 | note: Hostel address and location near Chiado and Cais do Sodré.
 
-### 19:30–20:45 — Dinner at LX Factory
-- **ID:** lisbon-lx-dinner
-- **Place:** LX Factory (Cantina LX if it is still open)
-- **Address:** Rua Rodrigues de Faria 103, LX Factory, 1300-501 Lisboa
-- **Image query:** Cantina LX Factory Lisbon
-- **Directions:** Pick a place inside LX Factory, a few minutes from the hostel. Cantina LX, the old factory canteen, is the first choice if it is open. Ask for the dish of the day and check the price on the menu at the door before sitting down.
+### 19:30–21:00 — Fado at Tasca do Chico
+- **ID:** lisbon-fado
+- **Place:** Tasca do Chico, Bairro Alto
+- **Address:** Rua do Diário de Notícias 39, 1200-141 Lisboa
+- **Image query:** Tasca do Chico fado Lisbon
+- **Directions:** Walk up into Bairro Alto, about 10 minutes from the viewpoint. Arrive before 20:00 to get a place; it is small and fills fast. Order a drink and a snack, and stay silent while each singer performs.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** TBD
-- **Fallback:** If it is closed or over budget, eat at another place in the same lane, or buy food at a supermarket in Alcântara and use the hostel kitchen.
-- **Notes:** Plain Portuguese food in the old factory canteen: steak with egg, cod, octopus. Prices are not confirmed, and the only review found is from 2017, so check that it is still open. Listed hours are Monday to Saturday 09:00–00:00. Paid from the food budget.
-- **Source:** https://www.timeout.pt/lisboa/pt/restaurantes/cantina-lx | checked: 2026-12-31 | note: Address, hours and type of food; review dated 2017, no prices.
+- **Fallback:** If it is full or closed for Holy Week, go straight to dinner and try again on Friday or Saturday night.
+- **Notes:** No cover charge was found, but you are expected to buy a drink; cash only. It opens at 19:00. Sources disagree on which nights have fado (nightly from about 20:00, or amateur fado only on Mondays and Wednesdays), and Holy Week opening is not confirmed. Paid from the food budget.
+- **Source:** https://www.timeout.pt/lisboa/pt/restaurantes/tasca-do-chico | checked: 2027-01-01 | note: Address and opening.
+
+### 21:00–22:00 — Dinner by Cais do Sodré
+- **ID:** lisbon-arrival-dinner
+- **Place:** Time Out Market (Mercado da Ribeira), Cais do Sodré
+- **Image query:** Time Out Market Lisbon Mercado da Ribeira
+- **Directions:** Walk downhill to Cais do Sodré, about 10 minutes. The food hall is in the market building facing the station. Walk the full loop of stalls and check prices before you choose. Note where the Cascais trains leave from; you use them tomorrow.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** TBD
+- **Fallback:** If it is crowded or over budget, eat at a small tasca on the streets behind the market, or buy food at a supermarket and use the hostel kitchen.
+- **Notes:** Prices and Holy Thursday hours were not checked today. Paid from the food budget.
 
 ## 2027-03-26 — Lisbon and Cascais
 - **ID:** day-18
 - **City:** Lisbon
 - **Timezone:** Europe/Lisbon
-- **Summary:** Four viewpoints and Alfama, the Rua Augusta Arch, and seafood rice for lunch. Then Cascais, and Belém for sunset on the way back. Good Friday is a public holiday.
+- **Summary:** Viewpoints, Alfama and Praça do Comércio in the morning, where a Good Friday procession may pass. After lunch: the free church and a custard tart at Belém, then Cascais, with sunset at Boca do Inferno. Good Friday is a public holiday.
 
-### 09:00–11:30 — Four viewpoints and Alfama
+### 08:30–11:00 — Four viewpoints and Alfama
 - **ID:** lisbon-alfama
 - **Place:** Miradouro da Senhora do Monte → Miradouro da Graça → Miradouro das Portas do Sol → Miradouro de Santa Luzia
 - **Image query:** Miradouro da Senhora do Monte Lisbon
@@ -2005,18 +2125,18 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 
-### 11:45–12:15 — Rua Augusta Arch
+### 11:15–12:15 — Praça do Comércio and the Rua Augusta Arch
 - **ID:** lisbon-arco-rua-augusta
-- **Place:** Arco da Rua Augusta
-- **Address:** Rua Augusta 2, 1100-053 Lisboa
-- **Image query:** Arco da Rua Augusta viewpoint
-- **Directions:** Walk down from Alfama to Praça do Comércio. Take the lift and stairs to the top of the arch.
+- **Place:** Praça do Comércio → Cais das Colunas → Arco da Rua Augusta
+- **Address:** Praça do Comércio, 1100-148 Lisboa
+- **Image query:** Praça do Comércio Arco da Rua Augusta
+- **Directions:** Walk down from Alfama to Praça do Comércio. Go to the river steps at Cais das Colunas, then turn round for the full view of the arch. Walk under the arch into Rua Augusta.
 - **Booking status:** proposed
 - **Booking required:** no
-- **Cost:** 4.5 EUR
-- **Fallback:** Skip the climb and see the arch from the square.
-- **Notes:** Listed as open 10:00–19:00. Good Friday hours are not confirmed.
-- **Source:** https://www.ticketlens.com/en/p4494374 | checked: 2026-12-31 | note: Official shop price from EUR 4.50 in March 2026. Other listings say EUR 3.50.
+- **Cost:** 0 EUR
+- **Fallback:** None needed; it is an open square.
+- **Notes:** Free. Going up the arch is a paid visit and is left out at the traveller's request. On Good Friday a Way of the Cross procession walks through Baixa and is free to watch. In 2026 it started at 10:30 at the Igreja de São Domingos and passed the Rua Augusta Arch; the 2027 time is not announced, so check that week. Cheap local snack on the way down from Alfama: a bifana (pork sandwich) at As Bifanas do Afonso, Rua da Madalena 146, about EUR 3, cash only; ask for the sweet mustard and chili oil. Listed hours are Monday to Friday 07:30–21:00 and Saturday 07:00–13:00, closed Sunday; Good Friday opening is not confirmed.
+- **Source:** https://www.timeout.pt/lisboa/pt/restaurantes/as-bifanas-do-afonso | checked: 2027-01-01 | note: As Bifanas do Afonso address and hours; price from an older article.
 
 ### 12:15–13:30 — Seafood rice at Uma Marisqueira
 - **ID:** lisbon-uma-lunch
@@ -2040,19 +2160,41 @@ open_questions:
 - **Booking required:** no
 - **Cost:** 0 EUR
 
-### 14:00–14:40 — Train to Cascais
+### 14:00–14:15 — Train to Belém
 - **ID:** lisbon-cascais-train
-- **Place:** Lisbon Cais do Sodré → Cascais
-- **Image query:** Cascais train line coast
-- **Directions:** Buy a return on a Navegante card at the station. Trains take about 40 minutes; sit on the left for the sea.
+- **Place:** Cais do Sodré → Belém
+- **Image query:** Cais do Sodré station Cascais line train
+- **Directions:** Take a Cascais-line train from Cais do Sodré and get off at Belém, the third or fourth stop.
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 5.6 EUR
-- **Fallback:** Skip Cascais and keep the afternoon in Lisbon if it rains.
-- **Notes:** Return fare EUR 5.10 plus EUR 0.50 for the card. Good Friday runs a holiday timetable; check times on the day.
-- **Source:** https://cascais-portugal.com/Guides/lisbon-to-cascais.html | checked: 2026-12-31 | note: Single EUR 2.55, return EUR 5.10, card EUR 0.50; 33-40 minutes. 2026 fares; March 2027 times not checked.
+- **Fallback:** If trains are disrupted, take tram 15 to Belém.
+- **Notes:** The EUR 5.60 is the earlier estimate for a return to Cascais on one card. Stopping at Belém on the way means separate tickets, so the total may be a little higher; not confirmed. Keep the ticket card: you scan it to enter and again to leave, and it is checked on board. Fast and slow trains cost the same, so check the board for the faster one. The fresh-produce market in the same building as the Time Out Market, opposite the station, is open in the mornings if you want a look on another day.
 
-### 14:40–17:20 — Cascais old town and Boca do Inferno
+### 14:15–15:30 — Belém: Jerónimos church, a custard tart and the riverside
+- **ID:** lisbon-belem
+- **Place:** Jerónimos church → Pastéis de Belém → Padrão dos Descobrimentos
+- **Image query:** Jerónimos Monastery church Belém
+- **Directions:** Go first to the church of the Jerónimos Monastery. It is free and has its own queue, to the right of the paid cloister line. Then buy a tart at Pastéis de Belém next door and eat it by the river at the Monument to the Discoveries.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If the church is closed for Good Friday services or a strike, see the monastery front and the riverside.
+- **Notes:** The church is free; one 2026 guide gives Tuesday to Saturday 10:30–17:00, which is why this stop moved to the afternoon. Good Friday hours are not confirmed, and a strike closed Belém monuments on Good Friday 2025. A tart costs about EUR 1.50, from the food budget. The cloister, tower and monument interiors are paid and not planned. At Pastéis de Belém use the takeaway counter, not the long queue for tables. In the church cover your shoulders and take off your hat; lunchtime (12:00–14:00) is said to have the shortest queue.
+- **Source:** https://www.meganstarr.com/jeronimos-monastery-lisbon/ | checked: 2027-01-01 | note: Free church entry, separate queue and hours; travel blog.
+
+### 15:35–16:10 — Train on to Cascais
+- **ID:** cascais-belem-train
+- **Place:** Belém → Cascais
+- **Image query:** Cascais train coast
+- **Directions:** Take the next Cascais-line train from Belém to the end of the line. Sit on the left for the sea.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** TBD
+- **Fallback:** If trains are disrupted, stay in Belém and walk to the Belém Tower.
+- **Notes:** Fare is part of the day's train total; not confirmed. Sit on the left side for the sea view.
+
+### 16:10–19:10 — Cascais old town, Marechal Carmona park and sunset at Boca do Inferno
 - **ID:** cascais-walk
 - **Place:** Cascais old town → marina → Boca do Inferno
 - **Image query:** Boca do Inferno Cascais
@@ -2060,31 +2202,24 @@ open_questions:
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
+- **Notes:** On the way to Boca do Inferno walk through Parque Marechal Carmona, a free park listed as open 08:00–20:00 (third-party listing). Stay at Boca do Inferno for sunset, roughly 18:55, an estimate.
 
-### 17:30–18:00 — Train to Belém
-- **ID:** cascais-belem-train
-- **Place:** Cascais → Belém
-- **Image query:** Belém station Lisbon
-- **Directions:** Take a train that stops at every station and get off at Belém. The return ticket covers it.
+### 19:25–20:05 — Train back to Lisbon
+- **ID:** cascais-lisbon-train
+- **Place:** Cascais → Cais do Sodré
+- **Image query:** Cascais station
+- **Directions:** Walk back to Cascais station, about 20 minutes from Boca do Inferno, and take the train to Cais do Sodré. The hostel is a 10-minute walk uphill.
 - **Booking status:** proposed
 - **Booking required:** no
-- **Cost:** 0 EUR
-
-### 18:10–19:15 — Belém riverside
-- **ID:** lisbon-belem
-- **Place:** Jerónimos Monastery → Belém Tower
-- **Image query:** Belém Tower Lisbon sunset
-- **Directions:** See both from outside and stay for sunset, then take the train or tram back.
-- **Booking status:** proposed
-- **Booking required:** no
-- **Cost:** 0 EUR
-- **Notes:** Sights and shops may close for the holiday.
+- **Cost:** TBD
+- **Fallback:** None needed; trains run into the evening.
+- **Notes:** Evening train times on Good Friday were not checked.
 
 ## 2027-03-27 — Sintra and Azenhas do Mar
 - **ID:** day-19
 - **City:** Lisbon
 - **Timezone:** Europe/Lisbon
-- **Summary:** Pena Palace first, then the old town, then the cliff village of Azenhas do Mar for sunset.
+- **Summary:** A free garden path into the Sintra hills first, then the old town, then the cliff village of Azenhas do Mar for sunset.
 
 ### 08:15–09:00 — Train to Sintra
 - **ID:** lisbon-sintra-train
@@ -2094,18 +2229,31 @@ open_questions:
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** TBD
+- **Notes:** Stay on until the last stop, called Sintra. Many visitors get off one stop early at Portela de Sintra by mistake. Keep the ticket card to scan out.
 
-### 09:30–12:30 — Pena Palace and park
-- **ID:** sintra-pena
-- **Place:** Pena Palace
-- **Image query:** Pena Palace Sintra
-- **Directions:** Book the first palace slot. Take the local bus up from the station.
+### 09:15–10:00 — Volta do Duche walk into the old town
+- **ID:** sintra-volta-do-duche
+- **Place:** Sintra station → Volta do Duche → Parque da Liberdade → Praça da República
+- **Image query:** Sintra Volta do Duche
+- **Directions:** From the station follow the curving road called Volta do Duche towards the old town, about 15 minutes. Pass the tiled Moorish Fountain on the way. Look into Parque da Liberdade, the public park on the hillside, then carry on to Praça da República in front of the National Palace.
 - **Booking status:** proposed
-- **Booking required:** yes
-- **Cost:** 20 EUR
-- **Fallback:** Visit the park only if palace slots are gone.
-- **Notes:** Booking online is 15% cheaper.
-- **Source:** https://parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/ | checked: 2026-12-31 | note: EUR 20; palace 09:30–18:30, timed entry. 2026 details.
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** In heavy rain, wait in a café in the old town.
+- **Notes:** All free. Parque da Liberdade hours (listed as 09:00–20:00) come from a third-party guide and are not confirmed.
+- **Source:** https://www.virtualtourist.com/travel/Europe/Portugal/Distrito_de_Lisboa/Sintra-279605/Things_To_Do-Sintra-TG-C-1.html | checked: 2027-01-01 | note: Moorish Fountain and Parque da Liberdade listed as free; third-party guide.
+
+### 10:00–12:30 — Vila Sassetti garden path into the hills
+- **ID:** sintra-vila-sassetti
+- **Place:** Vila Sassetti
+- **Image query:** Vila Sassetti Sintra garden path
+- **Directions:** The entrance is 10 to 15 minutes on foot from the station side of the old town. Follow the marked path up through the garden and the woods, past the villa, as far as you like. Turn back in time to be in the old town for lunch. Wear shoes with grip; the path is steep in places.
+- **Booking status:** proposed
+- **Booking required:** no
+- **Cost:** 0 EUR
+- **Fallback:** If the gate is locked, take the Caminho de Santa Maria instead: it climbs from the old town to the outer gate of the Moorish Castle in about 55 minutes, with two viewpoints on the way; the area before the ticket gate is free. Or walk 15 minutes west to the terrace and arch of the Seteais palace. If both paths are closed, stay in Parque da Liberdade and the old-town lanes.
+- **Notes:** Free entry; the official page lists 10:00–18:00. This replaces Pena Palace, which is a paid visit and is left out at the traveller's request. The path leads up towards the paid Moorish Castle and Pena gates; do not go in. How far the path goes and the walking time were not checked. Warning: a Sintra guide updated on 29 December 2026 says the Vila Sassetti gate is locked, and the park authority closed it and the Santa Maria path in winter 2025–26; no reopening notice was found, although the official page still lists it as open. Check before you go. Start as soon as it opens to have the path to yourself; one traveller called the walk up through the hills the best part of Sintra.
+- **Source:** https://www.parquesdesintra.pt/en/parks-monuments/villa-sassetti/ | checked: 2027-01-01 | note: Official page: free, open 10:00–18:00, 10-15 minutes on foot from the station.
 
 ### 13:00–15:45 — Sintra old town
 - **ID:** sintra-old-town
@@ -2115,6 +2263,8 @@ open_questions:
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** 0 EUR
+- **Notes:** Eat lunch before 15:00: small restaurants close in the afternoon until about 19:30. Try a travesseiro, the local almond and egg-cream puff pastry, at Piriquita, Rua das Padarias 1, listed as open 10:00–20:00; the price and Easter Saturday hours are not confirmed.
+- **Source:** https://visitsintra.travel/en/eat-drink/regional-flavours/travesseiros | checked: 2027-01-01 | note: Travesseiros as the regional pastry; Piriquita address and hours from a directory listing.
 
 ### 16:00–16:40 — Bus to Azenhas do Mar
 - **ID:** sintra-azenhas-bus
@@ -2164,7 +2314,7 @@ open_questions:
 - **ID:** day-20
 - **City:** Lisbon
 - **Timezone:** Europe/Lisbon
-- **Summary:** A last viewpoint, lunch at Faz Frio, and gelato, then an evening flight. Clocks go forward one hour overnight.
+- **Summary:** A last viewpoint, lunch at Faz Frio, and a rest in the Gulbenkian garden on the way to the airport for an evening flight. Clocks go forward one hour overnight.
 
 ### 10:30–12:30 — Príncipe Real and the São Pedro de Alcântara viewpoint
 - **ID:** lisbon-last-walk
@@ -2188,20 +2338,20 @@ open_questions:
 - **Notes:** Listings give mains at EUR 8 to 15, and up to EUR 25 a person with drinks. Hours differ between listings and Easter Sunday opening is not confirmed, so call ahead. Paid from the food budget.
 - **Source:** https://www.timeout.com/lisbon/restaurants/antiga-casa-faz-frio | checked: 2026-12-31 | note: Address and price range; this listing shows Monday to Saturday only.
 
-### 14:20–15:15 — Coffee and gelato at Gelateria La Verde
-- **ID:** lisbon-la-verde
-- **Place:** Gelateria La Verde
-- **Address:** Travessa das Pedras Negras 18, Lisboa
-- **Image query:** gelato Lisbon Baixa
-- **Directions:** Walk downhill through Chiado to Baixa, about 20 minutes. Go back to the hostel for bags by 16:45.
+### 14:15–16:30 — Collect the bags, then the Gulbenkian garden
+- **ID:** lisbon-gulbenkian-garden
+- **Place:** Lost Inn Lisbon → Jardim Gulbenkian
+- **Address:** Avenida de Berna 45A, 1067-001 Lisboa
+- **Image query:** Gulbenkian garden Lisbon
+- **Directions:** Walk down from Príncipe Real to the hostel and collect your bag by about 14:30. Take the blue metro line from Baixa-Chiado to São Sebastião. The garden is a few minutes from the station: ponds, tall trees and quiet paths. Rest here until it is time to leave.
 - **Booking status:** proposed
 - **Booking required:** no
-- **Cost:** TBD
-- **Fallback:** Skip it if lunch runs late.
-- **Notes:** Listed as open daily 13:00–23:30. Easter Sunday opening is not confirmed. Paid from the food budget.
-- **Source:** https://ma.to/venue/gelaterialaverde | checked: 2026-12-31 | note: Address and daily hours from a third-party listing.
+- **Cost:** 0 EUR
+- **Fallback:** In rain, or with a heavy bag, have coffee and gelato near the hostel instead and go to the airport from Baixa-Chiado.
+- **Notes:** The garden is free and open every day until sunset. You will have your bag with you. São Sebastião is also on the red line, which goes to the airport. The metro route is from general knowledge and the timing was not checked.
+- **Source:** https://gulbenkian.pt/the-foundation/garden/ | checked: 2027-01-01 | note: Official: garden free, open daily until sunset.
 
-### 17:15–18:15 — Leave for the airport
+### 16:30–17:15 — Leave for the airport
 - **ID:** lisbon-airport-transfer
 - **Place:** Lisbon hostel → Lisbon Airport (LIS)
 - **Image query:** Lisbon metro
@@ -2209,6 +2359,7 @@ open_questions:
 - **Booking status:** proposed
 - **Booking required:** no
 - **Cost:** TBD
+- **Notes:** From the Gulbenkian garden, take the red metro line from São Sebastião direct to Aeroporto.
 
 ### TBD — Fly Lisbon to Mumbai
 - **ID:** lisbon-bom-company-flight
