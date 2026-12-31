@@ -40,6 +40,8 @@ trip_window:
 stops:
 - id: madrid
   name: Madrid
+  latitude: 40.4168
+  longitude: -3.7038
   country: ES
   purpose: Historic centre, parks, and base for a day trip
   arrival_date: '2027-03-10'
@@ -47,6 +49,8 @@ stops:
   status: selected
 - id: toledo
   name: Toledo
+  latitude: 39.8628
+  longitude: -4.0273
   country: ES
   purpose: Day trip from Madrid
   arrival_date: '2027-03-12'
@@ -54,6 +58,8 @@ stops:
   status: selected
 - id: barcelona
   name: Barcelona
+  latitude: 41.3874
+  longitude: 2.1686
   country: ES
   purpose: Maintainer Summit and KubeCon
   arrival_date: '2027-03-13'
@@ -61,6 +67,8 @@ stops:
   status: selected
 - id: montserrat
   name: Montserrat
+  latitude: 41.5933
+  longitude: 1.8376
   country: ES
   purpose: Day trip from Barcelona
   arrival_date: '2027-03-19'
@@ -68,6 +76,8 @@ stops:
   status: selected
 - id: valencia
   name: Valencia
+  latitude: 39.4699
+  longitude: -0.3763
   country: ES
   purpose: Old town, riverbed gardens, and coast
   arrival_date: '2027-03-20'
@@ -75,6 +85,8 @@ stops:
   status: selected
 - id: sevilla
   name: Seville
+  latitude: 37.3891
+  longitude: -5.9845
   country: ES
   purpose: Holy Week processions and old town
   arrival_date: '2027-03-23'
@@ -82,6 +94,8 @@ stops:
   status: selected
 - id: lisbon
   name: Lisbon
+  latitude: 38.7223
+  longitude: -9.1393
   country: PT
   purpose: City walks, Cascais, and the Sintra and Azenhas do Mar day trip
   arrival_date: '2027-03-25'
@@ -500,6 +514,14 @@ tasks:
     and bag fees. All sightseeing is free. Add INR 4,358 if the company does not pay for 19 March.
 budget:
   base_currency: INR
+  exchange_rates:
+    checked_at: '2026-12-31'
+    display_currencies:
+    - USD
+    - INR
+    per_unit:
+      EUR: 100
+      USD: 94
   target_total: 95000
   entries:
   - id: budget-lodging-madrid

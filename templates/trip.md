@@ -22,6 +22,10 @@ tasks: []
 budget:
   base_currency: INR
   target_total: null
+  exchange_rates:
+    checked_at: null
+    display_currencies: [INR]
+    per_unit: {}
   entries: []
 open_questions: []
 ---

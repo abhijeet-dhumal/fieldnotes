@@ -55,3 +55,19 @@ Copy the section below into `trip.md` for each planned day. Keep the labels exac
 - **Time:** Include local start and end times in the day heading. Use `Flexible` when the time is intentionally open and `TBD` when it is not known.
 - **Cost:** Use an amount and ISO currency code, such as `18 EUR`; use `TBD` when unknown.
 - **Unknowns:** Keep the label and write `TBD`. The dashboard shows `TBD` for text fields; an unknown cost or source is left out.
+
+## Notes and callouts
+
+The dashboard shows each sentence of `Notes` as a coloured callout. Start a sentence with a tag to choose its kind; the tag itself is not shown:
+
+- `Warning:` for anything that can cost a boarding, a fee, or a wasted trip.
+- `Unconfirmed:` for a fact that still needs checking.
+- `Money:` for fares, prices, and savings.
+- `Tip:` for everything else.
+
+Untagged sentences are sorted by their wording, which is right most of the time but not always. Tag the ones that matter.
+
+## Map and currency
+
+- Every stop in `stops` needs `latitude` and `longitude`; a stop without them is left off the dashboard map, and `tripctl validate` warns about it.
+- `budget.exchange_rates` sets which currencies amounts are shown in (`display_currencies`) and the rough rates (`per_unit`: how many units of `base_currency` one unit of another currency is worth). Record when the rates were checked in `checked_at`.

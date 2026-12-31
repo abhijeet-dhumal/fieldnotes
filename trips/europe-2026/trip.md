@@ -19,6 +19,8 @@ trip_window:
 stops:
 - id: amsterdam
   name: Amsterdam
+  latitude: 52.3676
+  longitude: 4.9041
   country: NL
   purpose: KubeCon EU and tourism
   arrival_date: 2026-03-21
@@ -44,6 +46,8 @@ stops:
   longitude: 4.5469
 - id: brussels
   name: Brussels
+  latitude: 50.8503
+  longitude: 4.3517
   country: BE
   purpose: City visit and base for Bruges day trip
   arrival_date: 2026-03-27
@@ -51,6 +55,8 @@ stops:
   status: researched
 - id: bruges
   name: Bruges
+  latitude: 51.2093
+  longitude: 3.2247
   country: BE
   purpose: Day trip
   arrival_date: 2026-03-28
@@ -58,6 +64,8 @@ stops:
   status: researched
 - id: paris
   name: Paris
+  latitude: 48.8566
+  longitude: 2.3522
   country: FR
   purpose: Tourism and return flight
   arrival_date: 2026-03-29
@@ -151,6 +159,14 @@ activities:
 tasks: []
 budget:
   base_currency: INR
+  exchange_rates:
+    checked_at: '2026-12-31'
+    display_currencies:
+    - USD
+    - INR
+    per_unit:
+      EUR: 100
+      USD: 94
   target_total: null
   entries: []
 open_questions:

@@ -175,6 +175,16 @@
       "properties": {
         "base_currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
         "target_total": {"type": ["number", "null"], "minimum": 0},
+        "exchange_rates": {
+          "type": "object", "additionalProperties": false,
+          "required": ["per_unit"],
+          "description": "Rough rates for display only. per_unit says how many units of base_currency one unit of each other currency is worth.",
+          "properties": {
+            "checked_at": {"$ref": "#/$defs/nullableDate"},
+            "display_currencies": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{3}$"}, "minItems": 1, "maxItems": 3},
+            "per_unit": {"type": "object", "propertyNames": {"pattern": "^[A-Z]{3}$"}, "additionalProperties": {"type": "number", "exclusiveMinimum": 0}}
+          }
+        },
         "entries": {"type": "array", "items": {"$ref": "#/$defs/budgetEntry"}}
       }
     }

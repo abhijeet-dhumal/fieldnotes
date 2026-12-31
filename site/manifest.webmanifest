@@ -1,0 +1,15 @@
+{
+  "name": "Fieldnotes travel planner",
+  "short_name": "Fieldnotes",
+  "description": "One page for a whole trip: route map, day-by-day plan, bookings, budget, and checklist.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#235d47",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

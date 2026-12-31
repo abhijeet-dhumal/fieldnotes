@@ -289,6 +289,16 @@ def _messages(trip_path: Path) -> tuple[list[str], list[str]]:
                 warnings.append(f"{record_id}: ends after the trip window.")
             _check_sources(record, record_id, errors, warnings, trip_dir)
 
+    for stop in data.get("stops", []):
+        if stop.get("latitude") is None or stop.get("longitude") is None:
+            warnings.append(f"{stop.get('id')}: stop has no latitude/longitude, so it will not appear on the dashboard map.")
+    budget = data.get("budget") or {}
+    rates = budget.get("exchange_rates") or {}
+    known_currencies = {budget.get("base_currency"), *(rates.get("per_unit") or {})}
+    for currency in rates.get("display_currencies") or []:
+        if currency not in known_currencies:
+            warnings.append(f"budget.exchange_rates: display currency {currency} has no rate in per_unit.")
+
     _check_stay_overlaps(data.get("stays", []), warnings)
     _check_transport(data.get("transport_legs", []), errors, warnings)
     conference = data.get("conference")
@@ -862,6 +872,7 @@ def _site_projection(data: dict[str, Any]) -> dict[str, Any]:
         "budget": {
             "base_currency": (data.get("budget") or {}).get("base_currency", ""),
             "target_total": (data.get("budget") or {}).get("target_total"),
+            "exchange_rates": (data.get("budget") or {}).get("exchange_rates"),
             "entries": [{key: entry[key] for key in ("id", "category", "amount", "currency", "state")
                          if entry.get(key) is not None}
                         for entry in (data.get("budget") or {}).get("entries", [])],

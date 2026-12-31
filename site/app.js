@@ -417,14 +417,6 @@ const STATUS_SHORT = {
   proposed: "Idea", researched: "Priced", selected: "Chosen", booked: "Booked", completed: "Done", cancelled: "Cancelled",
 };
 const STATUS_MARK = { proposed: "○", researched: "◔", selected: "◑", booked: "✓", completed: "✓", cancelled: "✕" };
-// Used only when a stop has no latitude/longitude of its own.
-const PLACE_COORDS = {
-  mumbai: [19.076, 72.8777], pune: [18.5204, 73.8567], madrid: [40.4168, -3.7038], toledo: [39.8628, -4.0273],
-  barcelona: [41.3874, 2.1686], montserrat: [41.5933, 1.8376], valencia: [39.4699, -0.3763],
-  seville: [37.3891, -5.9845], sevilla: [37.3891, -5.9845], lisbon: [38.7223, -9.1393], sintra: [38.8029, -9.3817],
-  amsterdam: [52.3676, 4.9041], brussels: [50.8503, 4.3517], bruges: [51.2093, 3.2247], paris: [48.8566, 2.3522],
-};
-
 let mapHandle = null;
 
 const norm = (value) => (value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -436,25 +428,31 @@ const dayDiff = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.p
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 const today = (trip) => dateStringInTimezone(trip.trip_window?.timezone);
 
-// Rough rates for display only (checked 31 Dec 2026); the plan keeps each price in the currency it was quoted in.
-const INR_PER = { INR: 1, EUR: 100, USD: 94 };
 const plainMoney = (amount, currency, digits = 0) => new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US",
   { style: "currency", currency, maximumFractionDigits: digits }).format(amount);
 
-// Every amount shows as dollars and rupees; "≈" marks a converted figure.
+// Rates and the currencies to show come from the trip's budget.exchange_rates. Each amount is
+// shown in every display currency; "≈" marks a converted figure. With no rates, an amount shows as quoted.
 function money(cost) {
   if (!cost || !known(cost.amount)) return "";
   const amount = Number(cost.amount);
   if (!Number.isFinite(amount)) return [cost.amount, cost.currency].filter(Boolean).join(" ");
   if (amount === 0) return "Free";
   if (!cost.currency) return String(amount);
+  const exact = (value, currency) => plainMoney(value, currency, Number.isInteger(value) ? 0 : 2);
   try {
-    const rate = INR_PER[cost.currency];
-    if (!rate) return plainMoney(amount, cost.currency, Number.isInteger(amount) ? 0 : 2);
-    const rupees = cost.currency === "INR" ? plainMoney(amount, "INR") : `≈${plainMoney(Math.round(amount * rate / 10) * 10, "INR")}`;
-    const dollars = cost.currency === "USD" ? plainMoney(amount, "USD", Number.isInteger(amount) ? 0 : 2)
-      : `≈${plainMoney(Math.max(1, Math.round(amount * rate / INR_PER.USD)), "USD")}`;
-    return `${dollars} · ${rupees}`;
+    const budget = state.trip?.budget || {};
+    const base = budget.base_currency;
+    const perUnit = { ...(budget.exchange_rates?.per_unit || {}), ...(base ? { [base]: 1 } : {}) };
+    const shown = budget.exchange_rates?.display_currencies || [];
+    if (!shown.length || !perUnit[cost.currency]) return exact(amount, cost.currency);
+    const inBase = amount * perUnit[cost.currency];
+    return shown.filter((currency) => perUnit[currency]).map((currency) => {
+      if (currency === cost.currency) return exact(amount, currency);
+      const value = inBase / perUnit[currency];
+      // Converted figures are rough, so large ones are rounded to the nearest ten.
+      return `≈${plainMoney(value >= 1000 ? Math.round(value / 10) * 10 : Math.max(1, Math.round(value)), currency)}`;
+    }).join(" · ") || exact(amount, cost.currency);
   } catch { return `${amount} ${cost.currency}`; }
 }
 
@@ -703,6 +701,8 @@ function renderHero(trip, model) {
   }
   copy.append(titleRow);
   const sub = el("p", "hero-purpose", [tripWindowLabel(trip), trip.purpose].filter(Boolean).join(" · "));
+  sub.title = trip.purpose || "";
+  sub.addEventListener("click", () => sub.classList.toggle("is-open"));
   copy.append(sub);
 
   const tiles = el("div", "tiles");
@@ -750,19 +750,53 @@ function renderHero(trip, model) {
     bands.append(attachTip(band, { kicker: "Trip anchor", title: conf.name,
       rows: [["Dates", rangeLabel(conf.start_date, conf.end_date)], ["Venue", conf.venue], ["City", conf.city]], note: conf.program_note }));
   }
-  const next = (trip.tasks || []).filter((task) => !taskDone(trip, task))
-    .sort((left, right) => (left.due_date || "9999").localeCompare(right.due_date || "9999"))[0];
-  if (next) {
-    const band = el("div", `band band-next${next.due_date && next.due_date < now ? " is-late" : ""}`);
-    band.append(el("span", "band-mark", "➜"), el("strong", "", "Do next:"), el("span", "", taskParts(next).text),
-      el("span", "band-due", [next.due_date ? weekDate(next.due_date) : "", dueLabel(trip, next.due_date)].filter(Boolean).join(" · ")));
-    bands.append(band);
-  }
   if (bands.childNodes.length) hero.append(bands);
+  const strip = renderDeadlines(trip, now);
+  if (strip) hero.append(strip);
   return hero;
 }
 
 /* ---------- Do this next ---------- */
+
+let deadlinesOpen = false;
+
+// Open tasks that are overdue or due within a week, side by side under the title.
+// When nothing is that close, the next three show so the strip never goes blank.
+function renderDeadlines(trip, now) {
+  if (trip.status === "completed") return null;
+  const open = (trip.tasks || []).filter((task) => !taskDone(trip, task) && task.due_date)
+    .sort((left, right) => left.due_date.localeCompare(right.due_date));
+  if (!open.length) return null;
+  const soon = open.filter((task) => dayDiff(now, task.due_date) <= 7);
+  const shown = soon.length ? soon : open.slice(0, 3);
+  const late = shown.filter((task) => task.due_date < now).length;
+  // Closed by default so the map stays near the top; it remembers being opened while the page is open.
+  const strip = el("details", `deadlines${late ? " has-late" : ""}`);
+  strip.open = deadlinesOpen;
+  strip.addEventListener("toggle", () => { deadlinesOpen = strip.open; });
+  const head = el("summary", "deadlines-head");
+  head.append(el("strong", "", soon.length ? "Due this week" : "Next deadlines"));
+  const summary = [plural(shown.length, "task")];
+  if (late) summary.push(`${late} overdue`);
+  if (open.length > shown.length) summary.push(`${open.length - shown.length} later`);
+  head.append(el("span", late ? "is-late" : "", summary.join(" · ")));
+  strip.append(head);
+  const rail = el("ol", "deadline-rail");
+  for (const task of shown) {
+    const days = dayDiff(now, task.due_date);
+    const parts = taskParts(task);
+    const card = el("li", `deadline${days < 0 ? " is-late" : days <= 1 ? " is-soon" : ""}`);
+    const label = el("label", "deadline-main");
+    const copy = el("span", "deadline-copy");
+    copy.append(el("span", "deadline-group", parts.group), el("span", "deadline-text", parts.text));
+    label.append(taskCheckbox(trip, task), copy);
+    card.append(label, el("span", "deadline-due", `${weekDate(task.due_date)} · ${dueLabel(trip, task.due_date)}`));
+    if (task.notes) card.title = task.notes;
+    rail.append(card);
+  }
+  strip.append(rail);
+  return strip;
+}
 
 function taskCheckbox(trip, task) {
   const input = el("input", "check");
@@ -780,10 +814,8 @@ function taskCheckbox(trip, task) {
 /* ---------- Route: map, flow diagram, calendar ---------- */
 
 function coordsFor(stop) {
-  if (Number.isFinite(stop?.latitude) && Number.isFinite(stop?.longitude)) return [stop.latitude, stop.longitude];
-  const text = norm(typeof stop === "string" ? stop : stop?.name);
-  const key = Object.keys(PLACE_COORDS).find((name) => text.includes(name));
-  return key ? PLACE_COORDS[key] : null;
+  // Positions come only from the trip file; a stop without them is left off the map.
+  return Number.isFinite(stop?.latitude) && Number.isFinite(stop?.longitude) ? [stop.latitude, stop.longitude] : null;
 }
 
 function travelPath(model) {
@@ -1357,10 +1389,164 @@ function renderCalendar(trip, model, selected) {
 
 /* ---------- Day by day ---------- */
 
+// Notes are free text. Each sentence is sorted into a kind by its wording, so the
+// things that can cost a boarding, a fee or a wasted trip stand out from plain tips.
+const CALLOUT_KINDS = {
+  warn: { icon: "⚠️", label: "Watch out" },
+  check: { icon: "❓", label: "Not confirmed" },
+  money: { icon: "💶", label: "Money" },
+  tip: { icon: "💡", label: "Tip" },
+};
+const CALLOUT_RULES = [
+  ["check", /not (yet )?(confirmed|checked|published|stated|verified)|unconfirmed|recheck|reread|placeholder|sources? disagree|reports disagree|may differ|may have changed|is not known|not known|check (the|it|on|with|which|before|again|how)|confirm (the|it|before|with)/i],
+  ["warn", /refused|pickpocket|scam|never |do not |don't |avoid|not valid|is closed|are closed|closes? (early|on|at|in the)|closed (on|sunday|monday)|shut|must |cancel|slippery|skip |cannot |can't |no transfer|sell out|sells out|selling out|fills? up|barred|fenced|be (there|at the) .*(early|by \d)|arrive .*early|leave earlier|last (bus|train|one)|at least \d+ minutes|non-refundable|charged at the gate|costs? EUR \d+ .*(airport|gate)|overpriced|tourist trap|clash/i],
+  ["money", /EUR|€|INR|₹|\bfree\b|cheap|fare|price|cost|ticket|budget|cash/i],
+];
+// A note line can name its own kind with a leading tag ("Warning: …", "Unconfirmed: …",
+// "Money: …", "Tip: …"). The tag wins and is not shown; untagged lines are sorted by wording.
+const CALLOUT_TAGS = [["warn", /^(warning|watch out|caution|important)\s*:\s*/i], ["check", /^(unconfirmed|not confirmed|recheck|to check)\s*:\s*/i],
+  ["money", /^(money|cost|budget)\s*:\s*/i], ["tip", /^(tip|note|good to know)\s*:\s*/i]];
+const calloutTag = (text) => CALLOUT_TAGS.find(([, rule]) => rule.test(text));
+const stripTag = (text) => {
+  const tag = calloutTag(text);
+  if (!tag) return text;
+  const rest = text.replace(tag[1], "");
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
+const calloutKind = (text) => (calloutTag(text) || CALLOUT_RULES.find(([, rule]) => rule.test(text)) || ["tip"])[0];
+const CONTINUES = /^(It|Its|This|That|These|Those|They|Then|If so|Otherwise|Both|Either|The same|He|She)\b/;
+
+function splitSentences(text) {
+  const parts = String(text).replace(/\s+/g, " ").trim()
+    .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý"“(\d])/);
+  const out = [];
+  for (const part of parts) {
+    // Rejoin pieces cut after an abbreviation or a bare number ("approx.", "No.", "3.").
+    if (out.length && /(\b(approx|e\.g|i\.e|etc|vs|No|St|Av|Sta|Sto)\.|\b\d+\.)$/.test(out.at(-1))) out[out.length - 1] += ` ${part}`;
+    else out.push(part);
+  }
+  // A semicolon usually joins two separate facts, so each half gets its own line.
+  return out.flatMap((part) => part.split(/;\s+/).map((piece, index, all) => {
+    const text = index ? piece.charAt(0).toUpperCase() + piece.slice(1) : piece;
+    return index < all.length - 1 && !/[.!?]$/.test(text) ? `${text}.` : text;
+  })).filter(Boolean);
+}
+
+const clip = (text, max = 130) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max - 1))}…`);
+
+function noteCallouts(text) {
+  const groups = [];
+  for (const sentence of splitSentences(text)) {
+    const last = groups.at(-1);
+    const kind = last && CONTINUES.test(sentence) && calloutKind(sentence) === "tip" ? last.kind : calloutKind(sentence);
+    if (last && last.kind === kind) last.lines.push(stripTag(sentence));
+    else groups.push({ kind, lines: [stripTag(sentence)] });
+  }
+  return groups;
+}
+
+function renderCallouts(text) {
+  const box = el("div", "callouts");
+  for (const group of noteCallouts(text)) {
+    const meta = CALLOUT_KINDS[group.kind];
+    const node = el("div", `callout callout-${group.kind}`);
+    const icon = el("span", "callout-icon", meta.icon);
+    icon.setAttribute("aria-hidden", "true");
+    const body = el("div", "callout-body");
+    body.append(el("span", "callout-label", meta.label));
+    if (group.lines.length === 1) body.append(el("p", "", group.lines[0]));
+    else {
+      const list = el("ul", "");
+      for (const line of group.lines) list.append(el("li", "", line));
+      body.append(list);
+    }
+    node.append(icon, body);
+    box.append(node);
+  }
+  return box;
+}
+
+function jumpToStep(id) {
+  const row = document.getElementById(`step-${id}`);
+  if (!row) return;
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+  row.classList.remove("is-flash");
+  requestAnimationFrame(() => row.classList.add("is-flash"));
+}
+
+// Which step is happening now, when the selected day is today in the trip's timezone.
+function currentStepId(trip, day) {
+  const zone = trip.trip_window?.timezone;
+  if (day.date !== today(trip)) return null;
+  let clock;
+  try {
+    clock = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+  } catch { return null; }
+  const timed = (day.items || []).filter((item) => item.start_time);
+  const running = timed.find((item) => item.start_time <= clock && clock < (item.end_time || "24:00"));
+  return (running || timed.find((item) => item.start_time > clock))?.id || null;
+}
+
+function renderDontMiss(trip, day) {
+  const items = day.items || [];
+  const rows = [];
+  const add = (kind, icon, text, id) => rows.push({ kind, icon, text, id });
+  for (const item of items) {
+    if (item.booking_required && !["booked", "completed"].includes(item.status)) add("book", "⚑", `Book ahead: ${item.title}`, item.id);
+  }
+  for (const task of trip.tasks || []) {
+    if (task.due_date === day.date && !taskDone(trip, task)) add("book", "📋", `Due today: ${taskParts(task).text}`, null);
+  }
+  let recheck = 0;
+  const warnings = [];
+  for (const item of items) {
+    if (!known(item.details)) continue;
+    for (const group of noteCallouts(item.details)) {
+      if (group.kind === "check") recheck += group.lines.length;
+      if (group.kind === "warn") for (const line of group.lines) warnings.push({ line, item });
+    }
+  }
+  const LIMIT = 5;
+  for (const { line, item } of warnings.slice(0, LIMIT)) add("warn", "⚠️", clip(line), item.id);
+  if (!rows.length && !recheck) return null;
+  const box = el("aside", "dontmiss");
+  box.setAttribute("aria-label", "Do not miss today");
+  const head = el("div", "dontmiss-head");
+  head.append(el("strong", "", "Don’t miss today"));
+  const counts = [];
+  if (warnings.length) counts.push(plural(warnings.length, "warning"));
+  if (recheck) counts.push(`${recheck} to recheck`);
+  if (counts.length) head.append(el("span", "", counts.join(" · ")));
+  box.append(head);
+  const list = el("ul", "dontmiss-list");
+  for (const row of rows) {
+    const line = el("li", `dontmiss-row dontmiss-${row.kind}`);
+    const icon = el("span", "dontmiss-icon", row.icon);
+    icon.setAttribute("aria-hidden", "true");
+    if (row.id) {
+      const button = el("button", "dontmiss-link", row.text);
+      button.type = "button";
+      button.title = "Go to this step";
+      button.addEventListener("click", () => jumpToStep(row.id));
+      line.append(icon, button);
+    } else line.append(icon, el("span", "", row.text));
+    list.append(line);
+  }
+  if (warnings.length > LIMIT) list.append(el("li", "dontmiss-row dontmiss-more", `+ ${warnings.length - LIMIT} more warnings in the steps below`));
+  if (list.childNodes.length) box.append(list);
+  return box;
+}
+
 function renderStepRow(trip, day, item) {
   const row = el("li", `step${stepDone(trip, item) ? " is-done" : ""}`);
+  row.id = `step-${item.id}`;
   const time = formatStepTime(item, day, trip.trip_window?.timezone);
-  row.append(el("div", "step-time", time || "Any time"));
+  const when = el("div", "step-time", time || "Any time");
+  if (item.id === currentStepId(trip, day)) {
+    row.classList.add("is-now");
+    when.append(el("span", "now-badge", "Now"));
+  }
+  row.append(when);
   const body = el("div", "step-body");
   const head = el("div", "step-head");
   head.append(el("h4", "step-title", item.title));
@@ -1375,7 +1561,7 @@ function renderStepRow(trip, day, item) {
   body.append(head);
   if (known(item.place) || known(item.address)) body.append(el("p", "step-place", `📍 ${known(item.place) ? item.place : item.address}`));
   if (known(item.directions)) body.append(el("p", "step-text", item.directions));
-  if (known(item.details)) body.append(el("p", "step-text step-note", item.details));
+  if (known(item.details)) body.append(renderCallouts(item.details));
   const extras = [["Address", item.address], ["Duration", item.duration], ["Buffer", item.buffer], ["If plans change", item.fallback], ["Accessibility", item.accessibility]]
     .filter(([, value]) => known(value));
   const maps = mapLink(item);
@@ -1457,6 +1643,8 @@ function renderDayPanel(trip, model) {
   copy.append(chips);
   top.append(badge, copy);
   body.append(top);
+  const dontMiss = renderDontMiss(trip, day);
+  if (dontMiss) body.append(dontMiss);
   if ((day.items || []).length) {
     const list = el("ol", "steps");
     for (const item of day.items) list.append(renderStepRow(trip, day, item));
@@ -1727,6 +1915,8 @@ function selectDay(trip, day) {
   storageSet(`travel-planner:day:${trip.id}`, day.date);
   setUrl(trip, day);
   refresh(["day"]);
+  const panel = document.getElementById("sec-day");
+  if (panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: "start" });
   mapHandle?.playDay?.(day.date);
 }
 
@@ -1805,3 +1995,7 @@ async function start() {
 }
 
 start();
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
