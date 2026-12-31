@@ -315,6 +315,17 @@ button.flow-node:hover { background: var(--soft); }
 .task-text { flex: 1; min-width: 0; font-size: .86rem; }
 .task.is-done .task-text { color: var(--muted); text-decoration: line-through; }
 
+/* Calendar export */
+.cal-export { position: relative; }
+.cal-export > summary { list-style: none; cursor: pointer; }
+.cal-export > summary::-webkit-details-marker { display: none; }
+.cal-export-panel { position: absolute; top: calc(100% + .35rem); left: 0; z-index: 1200; display: grid; gap: .4rem; width: min(19rem, 86vw); padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 10px 30px rgb(28 38 34 / 18%); }
+.cal-export-lead, .cal-export-note, .cal-export-status { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.35; }
+.cal-export-status:empty { display: none; }
+.cal-export-status { color: var(--green); font-weight: 650; }
+.cal-export-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .82rem; font-weight: 600; }
+.cal-export-btn { justify-content: flex-start; width: 100%; }
+
 /* Deadline strip */
 .deadlines { margin-top: .5rem; border: 1px solid #f1d49b; border-radius: 10px; background: var(--warn-soft); }
 .deadlines.has-late { border-color: #e9b8b4; }

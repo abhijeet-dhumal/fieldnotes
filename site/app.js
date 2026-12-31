@@ -669,6 +669,149 @@ function sectionFrame(id, title, lead) {
   return section;
 }
 
+/* ---------- Calendar export ---------- */
+
+// Builds an iCalendar (.ics) file in the browser from the plan already on the page, so it
+// also works offline. Timed steps are written in UTC, which every calendar app reads the
+// same way; steps without a time and checklist deadlines become all-day events.
+const icsEscape = (value) => String(value ?? "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+const icsUtc = (instant) => instant.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const icsDay = (date) => date.replace(/-/g, "");
+
+// Lines longer than 75 bytes must be folded; a multi-byte character is never split.
+function icsFold(line) {
+  const encoder = new TextEncoder();
+  const out = [];
+  let current = "";
+  let size = 0;
+  for (const char of line) {
+    const bytes = encoder.encode(char).length;
+    if (size + bytes > (out.length ? 74 : 75)) { out.push(current); current = ""; size = 0; }
+    current += char;
+    size += bytes;
+  }
+  out.push(current);
+  return out.join("\r\n ");
+}
+
+function icsAlarm(minutes, text, allDay) {
+  if (minutes === null) return [];
+  // An all-day event starts at midnight, so its reminder is set for 09:00 that morning.
+  const trigger = allDay ? "PT9H" : `-PT${minutes}M`;
+  return ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEscape(text)}`, `TRIGGER:${trigger}`, "END:VALARM"];
+}
+
+function stepEvent(trip, day, item, minutes, stamp) {
+  const zone = day.timezone || trip.trip_window?.timezone || "UTC";
+  const lines = ["BEGIN:VEVENT", `UID:${trip.id}-${item.id}@fieldnotes`, `DTSTAMP:${stamp}`];
+  const start = item.start_time ? localDateTimeToInstant(day.date, item.start_time, zone) : null;
+  if (start) {
+    let end = item.end_time ? localDateTimeToInstant(day.date, item.end_time, zone) : null;
+    if (end && end <= start) end = new Date(end.getTime() + 86400000);
+    if (!end) end = new Date(start.getTime() + 30 * 60000);
+    lines.push(`DTSTART:${icsUtc(start)}`, `DTEND:${icsUtc(end)}`);
+  } else {
+    lines.push(`DTSTART;VALUE=DATE:${icsDay(day.date)}`, `DTEND;VALUE=DATE:${icsDay(addDateDay(day.date, 1))}`);
+  }
+  const needsBooking = item.booking_required && !["booked", "completed"].includes(item.status);
+  lines.push(`SUMMARY:${icsEscape(`${needsBooking ? "⚑ " : ""}${item.title}`)}`);
+  const place = [item.place, item.address].filter(known).join(", ");
+  if (place) lines.push(`LOCATION:${icsEscape(place)}`);
+  const notes = [];
+  if (needsBooking) notes.push("NOT BOOKED YET.");
+  if (known(item.directions)) notes.push(item.directions);
+  if (known(item.details)) {
+    for (const group of noteCallouts(item.details)) notes.push(`${CALLOUT_KINDS[group.kind].label.toUpperCase()}: ${group.lines.join(" ")}`);
+  }
+  if (known(item.fallback)) notes.push(`If plans change: ${item.fallback}`);
+  const cost = money(item.estimated_cost);
+  if (cost) notes.push(`Cost: ${cost}`);
+  if (notes.length) lines.push(`DESCRIPTION:${icsEscape(notes.join("\n\n"))}`);
+  lines.push(`STATUS:${["booked", "completed"].includes(item.status) ? "CONFIRMED" : "TENTATIVE"}`);
+  lines.push(...icsAlarm(minutes, item.title, !start), "END:VEVENT");
+  return lines;
+}
+
+function taskEvent(trip, task, minutes, stamp) {
+  const parts = taskParts(task);
+  return ["BEGIN:VEVENT", `UID:${trip.id}-task-${task.id}@fieldnotes`, `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${icsDay(task.due_date)}`, `DTEND;VALUE=DATE:${icsDay(addDateDay(task.due_date, 1))}`,
+    `SUMMARY:${icsEscape(`☐ ${parts.text}`)}`, `DESCRIPTION:${icsEscape(`${parts.group} deadline for ${trip.title}.`)}`,
+    "TRANSP:TRANSPARENT", ...icsAlarm(minutes, `Due today: ${parts.text}`, true), "END:VEVENT"];
+}
+
+// scope: "trip" (every day plus open deadlines), "day" (the selected day), or "tasks" (open deadlines only).
+function buildCalendar(trip, scope, minutes) {
+  const stamp = icsUtc(new Date());
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fieldnotes travel planner//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    `X-WR-CALNAME:${icsEscape(trip.title)}`];
+  let count = 0;
+  const days = (trip.day_plans || []).filter((day) => scope === "trip" || (scope === "day" && day.date === state.day));
+  for (const day of days) {
+    for (const item of day.items || []) { lines.push(...stepEvent(trip, day, item, minutes, stamp)); count += 1; }
+  }
+  if (scope !== "day") {
+    for (const task of trip.tasks || []) {
+      if (!task.due_date || taskDone(trip, task)) continue;
+      lines.push(...taskEvent(trip, task, minutes, stamp));
+      count += 1;
+    }
+  }
+  lines.push("END:VCALENDAR");
+  return { text: `${lines.map(icsFold).join("\r\n")}\r\n`, count };
+}
+
+function downloadCalendar(trip, scope, minutes) {
+  const { text, count } = buildCalendar(trip, scope, minutes);
+  if (!count) return 0;
+  const suffix = scope === "day" ? `-${state.day}` : scope === "tasks" ? "-deadlines" : "";
+  const link = el("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
+  link.download = `${trip.id}${suffix}.ics`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  return count;
+}
+
+function renderCalendarExport(trip) {
+  if (!(trip.day_plans || []).length && !(trip.tasks || []).length) return null;
+  const box = el("details", "cal-export");
+  box.append(el("summary", "btn", "📅 Add to calendar"));
+  const panel = el("div", "cal-export-panel");
+  panel.append(el("p", "cal-export-lead", "Download a calendar file and open it with Google Calendar or any calendar app."));
+  const row = el("label", "cal-export-row");
+  row.append(el("span", "", "Remind me"));
+  const select = el("select", "select");
+  for (const [value, label] of [["30", "30 minutes before"], ["15", "15 minutes before"], ["60", "1 hour before"], ["120", "2 hours before"], ["none", "No reminders"]]) {
+    const option = el("option", "", label);
+    option.value = value;
+    select.append(option);
+  }
+  select.value = storageGet("travel-planner:ics-reminder") || "30";
+  select.addEventListener("change", () => storageSet("travel-planner:ics-reminder", select.value));
+  row.append(select);
+  panel.append(row);
+  const status = el("p", "cal-export-status");
+  status.setAttribute("role", "status");
+  const choices = [];
+  if ((trip.day_plans || []).length) choices.push(["trip", "Whole trip and deadlines"], ["day", "Only the selected day"]);
+  if ((trip.tasks || []).some((task) => task.due_date && !taskDone(trip, task))) choices.push(["tasks", "Only the deadlines"]);
+  for (const [scope, label] of choices) {
+    const button = el("button", "btn cal-export-btn", label);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      const count = downloadCalendar(trip, scope, select.value === "none" ? null : Number(select.value));
+      status.textContent = count ? `Downloaded ${plural(count, "event")}. Open the file to import it.` : "Nothing to export.";
+    });
+    panel.append(button);
+  }
+  panel.append(status, el("p", "cal-export-note", "Deadline reminders fire at 09:00. Importing again updates the same events in most calendar apps."));
+  box.append(panel);
+  return box;
+}
+
 /* ---------- Hero ---------- */
 
 function renderHero(trip, model) {
@@ -699,6 +842,8 @@ function renderHero(trip, model) {
     select.addEventListener("change", () => switchTrip(state.trips.find((item) => item.id === select.value)));
     titleRow.append(select);
   }
+  const calendarExport = renderCalendarExport(trip);
+  if (calendarExport) titleRow.append(calendarExport);
   copy.append(titleRow);
   const sub = el("p", "hero-purpose", [tripWindowLabel(trip), trip.purpose].filter(Boolean).join(" · "));
   sub.title = trip.purpose || "";
